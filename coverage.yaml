@@ -1,0 +1,136 @@
+schema: coverage/1
+package: wave-plc
+kind: paper
+manuscript:
+  title: "Stochastic wave equation with heavy-tailed noise: Uniqueness of solutions and past light-cone property"
+  version: "arXiv:2310.05907v2"
+summary: "Section 3 of Jiménez, SPA 178 (2024), 104479. Existence, uniqueness up to modification and comparison in the stopped moment classes for the wave equation in dimensions one and two."
+rows:
+  - paper:
+      number: "Theorem 3.1(a)"
+      title: "The stochastic wave equation on the line"
+      label: "wave_D"
+    class: inputs-supplied
+    inputs:
+      - "The paper's noise in its filtered Poisson formulation. Counts up to s are adapted and counts of disjoint future sets are jointly independent of the past at s."
+    claims:
+      - wave-plc/spa-line
+      - wave-plc/free-line
+      - wave-plc/kernel-line
+      - wave-plc/moment-line
+      - wave-plc/picard-line
+      - wave-plc/tau-clock
+      - wave-plc/tau-stopping
+      - wave-plc/tau-escape
+      - wave-plc/tau-survival
+      - wave-plc/tau-ties
+      - wave-plc/tau-level
+      - wave-plc/tau-domain
+      - wave-plc/mild
+      - wave-plc/nesting
+      - wave-plc/predictable
+      - wave-plc/increment
+      - wave-plc/error
+      - wave-plc/consistent
+      - wave-plc/paste
+      - wave-plc/agreement
+      - wave-plc/nested
+      - wave-plc/full
+      - wave-plc/deletion-exists
+      - wave-plc/deletion
+      - wave-plc/local
+    note: "The comparison is at each deterministic space-time point. The moment bounds use the same solution for all finite p ≥ 2."
+  - paper:
+      number: "Theorem 3.1(b)"
+      title: "The stochastic wave equation in the plane"
+      label: "wave_D"
+    class: inputs-supplied
+    inputs:
+      - "The paper's noise in its filtered Poisson formulation. Counts up to s are adapted and counts of disjoint future sets are jointly independent of the past at s."
+    claims:
+      - wave-plc/spa-plane
+      - wave-plc/free-plane
+      - wave-plc/kernel-plane
+      - wave-plc/moment-plane
+      - wave-plc/picard-plane
+      - wave-plc/tau-clock
+      - wave-plc/tau-stopping
+      - wave-plc/tau-escape
+      - wave-plc/tau-survival
+      - wave-plc/tau-ties
+      - wave-plc/tau-level
+      - wave-plc/tau-domain
+      - wave-plc/mild
+      - wave-plc/nesting
+      - wave-plc/predictable
+      - wave-plc/increment
+      - wave-plc/error
+      - wave-plc/consistent
+      - wave-plc/paste
+      - wave-plc/agreement
+      - wave-plc/nested
+      - wave-plc/full
+      - wave-plc/deletion-exists
+      - wave-plc/deletion
+      - wave-plc/local
+    note: "The exponent is prescribed in (0,2). For p < 1 the deterministic drift cancels the small-jump compensation."
+  - paper:
+      number: "Remark 3.2"
+      title: "Past light-cone property"
+    class: inputs-supplied
+    inputs:
+      - "The paper's noise in its filtered Poisson formulation. Counts up to s are adapted and counts of disjoint future sets are jointly independent of the past at s."
+    claims:
+      - wave-plc/cone-line
+      - wave-plc/cone-plane
+      - wave-plc/nesting
+      - wave-plc/nested
+      - wave-plc/full
+    note: "Agreement holds at each fixed point of the entire backward region, including the observation domain."
+  - paper:
+      number: "Theorem 3.3"
+      title: "Comparison with other stopping times"
+      label: "time-comp"
+    class: inputs-supplied
+    inputs:
+      - "The paper's noise in its filtered Poisson formulation. Counts up to s are adapted and counts of disjoint future sets are jointly independent of the past at s."
+    claims:
+      - wave-plc/other-line
+      - wave-plc/other-plane
+      - wave-plc/iteration
+      - wave-plc/zero
+      - wave-plc/local
+    note: "Both solutions use the same data, coefficient and Lévy basis. Their stopping sequences may differ."
+  - paper:
+      number: "Remark 3.4"
+      title: "Comparison with the solution of Section 2"
+    class: inputs-supplied
+    claims:
+      - wave-plc/spatial-line
+      - wave-plc/spatial-plane
+      - wave-plc/spatial-times
+    inputs:
+      - "The filtered Poisson model, a finite positive tail moment of order q and the spatial threshold with exponent greater than d/q."
+      - "The second mild solution and its stopped moment bounds as in Theorem 2.5."
+    note: "The clock properties and the comparison are proved. Construction by the method of Section 2 is separate."
+  - paper:
+      number: "Lemma A.5"
+      title: "Stopping a stochastic integral at the input time"
+      label: "local-int"
+    class: inputs-supplied
+    inputs:
+      - "A homogeneous pure-jump basis with drift on the filtered Poisson space of Section 3, or a truncation, with the L⁰ integral at a fixed upper limit."
+    claims:
+      - wave-plc/stopping
+      - wave-plc/mean
+      - wave-plc/mean-limit
+      - wave-plc/remove
+      - wave-plc/multiplier
+    conclusion: special-case
+    conclusion_scope: "The proof covers the homogeneous pure-jump basis with drift of Section 3 and each of its truncations."
+    note: "PLC Lemma A.1 uses a fixed deterministic upper limit. Integrability is recovered from stopped inputs."
+  - paper:
+      number: "Section 2"
+      title: "Construction using a spatially varying cutoff"
+    class: outside
+    note: "This companion treats the construction of Section 3 only."

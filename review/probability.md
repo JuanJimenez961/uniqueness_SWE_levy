@@ -1,0 +1,9 @@
+**Verdict.** Both excerpts support `thm:plc`, `rem:restriction` and `thm:comparison` under the stated hypotheses, conditional on the cited stochastic integration results. I found no fatal or substantive mathematical defect. Uniqueness is within the specified moment classes and at each deterministic point. Neither proof establishes indistinguishability or unrestricted uniqueness.
+
+**Stress tests.** For \(0<p<1\), drift cancellation in `eq:p` (full version `eq:drift`) is essential to the displayed estimate. It allows absolute summation via the finite sum of \(p\)-powers. At \(p=1\), BDG and compensation suffice. As \(p\uparrow2\) in the plane, `eq:power` stays finite for each admissible exponent. In one dimension `eq:positive` and \(G^2=G/2\) control higher moments after truncation. No estimate requires a large-jump moment uniform in \(N\).
+
+The first deleted jump would invalidate equality of the noises at that random time. `eq:local` avoids this through `eq:law` at deterministic times. `eq:compare` keeps the observation event outside and uses a predictable input indicator. This remains valid if the other stopping time has atoms. `eq:exhaustint` and `eq:deletion` restore integrability despite arbitrarily heavy tails. The larger domain in the uniqueness step supplies the otherwise missing uniform bound over the cone.
+
+**Minor clarification.** In the short appendix after `eq:exhaustint`, one can make the approximation explicit as in the full version. Choose simple \(Y_j\) approximating \(H_j\) within \(1/j\). Restrict each test for \(H-Y_j\) to \(s\le R_j\), then use `eq:stop` to bound the mean by \(1/j+\mathbb P(R_j<t)\).
+
+**Remaining uncertainty.** The excerpts do not reproduce Chong Lemma 6.2 or CDH Theorem A.1. I assumed they supply a predictable version agreeing at each fixed integrable output and dominated convergence in the Daniell mean, respectively. The external solution’s moment bound in `rem:agreement` also remains unverified.

@@ -1,0 +1,267 @@
+schema: claims/1
+package: wave-plc
+claims:
+  - id: wave-plc/spa-line
+    decl: WavePLC.SPA.theorem_3_1a
+    kind: theorem
+    summary: "Theorem 3.1(a). For every Lévy measure one predictable solution on the line has all finite stopped moments of order at least two. The bound at two suffices for uniqueness."
+    file: WavePLC/Statements.lean
+    status: reusable
+  - id: wave-plc/spa-plane
+    decl: WavePLC.SPA.theorem_3_1b
+    kind: theorem
+    summary: "Theorem 3.1(b). Existence and uniqueness in the plane at the given small-jump exponent, with the drift condition when the exponent is below one."
+    file: WavePLC/Statements.lean
+    status: reusable
+  - id: wave-plc/cone-line
+    decl: WavePLC.SPA.remark_3_2_one
+    kind: theorem
+    summary: "On the line, the restricted solution agrees with the full solution at each point of the backward cone."
+    file: WavePLC/Statements.lean
+    status: reusable
+  - id: wave-plc/cone-plane
+    decl: WavePLC.SPA.remark_3_2_two
+    kind: theorem
+    summary: "In the plane, the restricted solution agrees with the full solution at each point of the backward cone."
+    file: WavePLC/Statements.lean
+    status: reusable
+  - id: wave-plc/other-line
+    decl: WavePLC.SPA.theorem_3_3_one
+    kind: theorem
+    summary: "Compare on the line with a solution stopped by another increasing sequence at one order at least two."
+    file: WavePLC/Statements.lean
+    status: reusable
+  - id: wave-plc/other-plane
+    decl: WavePLC.SPA.theorem_3_3_two
+    kind: theorem
+    summary: "Compare in the plane with a solution stopped by another increasing sequence at the prescribed exponent."
+    file: WavePLC/Statements.lean
+    status: reusable
+  - id: wave-plc/spatial-line
+    decl: WavePLC.SPA.remark_3_4_one
+    kind: theorem
+    summary: "Compare on the line with the solution supplied by Section 2, given its stopped moment bound."
+    file: WavePLC/SpatialClock.lean
+    status: reusable
+  - id: wave-plc/spatial-plane
+    decl: WavePLC.SPA.remark_3_4_two
+    kind: theorem
+    summary: "Compare in the plane with the solution supplied by Section 2, given its stopped moment bound."
+    file: WavePLC/SpatialClock.lean
+    status: reusable
+  - id: wave-plc/spatial-times
+    decl: WavePLC.spatial_clocks
+    kind: theorem
+    summary: "The spatially varying cutoffs give increasing stopping times tending to infinity under the tail moment condition."
+    file: WavePLC/SpatialClock.lean
+    status: reusable
+  - id: wave-plc/tau-clock
+    decl: WavePLC.tau_eq_paperClock
+    kind: theorem
+    summary: "The positive-time definition agrees almost surely with the manuscript convention including time zero."
+    file: WavePLC/ClockFormula.lean
+    status: reusable
+  - id: wave-plc/tau-stopping
+    decl: WavePLC.tau_stopping
+    kind: theorem
+    summary: "The first deleted jump in the bounded cylinder defines a stopping time."
+    file: WavePLC/Stopping.lean
+    status: reusable
+  - id: wave-plc/tau-escape
+    decl: WavePLC.tau_escape
+    kind: theorem
+    summary: "The first deleted jump time is eventually infinite almost surely."
+    file: WavePLC/Stopping.lean
+    status: reusable
+  - id: wave-plc/tau-survival
+    decl: WavePLC.tau_survival
+    kind: theorem
+    summary: "Compute the survival probability at each deterministic time through the horizon."
+    file: WavePLC/FirstJump.lean
+    status: reusable
+  - id: wave-plc/tau-ties
+    decl: WavePLC.tau_tie_positive
+    kind: theorem
+    summary: "Consecutive cutoffs may give equal stopping times with positive probability."
+    file: WavePLC/ClockFormula.lean
+    status: reusable
+  - id: wave-plc/tau-level
+    decl: WavePLC.tau_mono
+    kind: theorem
+    summary: "Raising the cutoff delays the stopping time or leaves it unchanged."
+    file: WavePLC/Stopping.lean
+    status: reusable
+  - id: wave-plc/tau-domain
+    decl: WavePLC.tau_domain
+    kind: theorem
+    summary: "Enlarging the spatial region can only move the stopping time earlier."
+    file: WavePLC/Stopping.lean
+    status: reusable
+  - id: wave-plc/free-line
+    decl: WavePLC.DataOne.freeWave
+    kind: theorem
+    summary: "The free wave on the line is Borel and locally bounded in space, uniformly up to the horizon."
+    file: WavePLC/Initial/One.lean
+    status: reusable
+  - id: wave-plc/free-plane
+    decl: WavePLC.DataTwo.freeWave
+    kind: theorem
+    summary: "The planar free wave is Borel and locally bounded in space, uniformly up to the horizon."
+    file: WavePLC/Initial/Two.lean
+    status: reusable
+  - id: wave-plc/mild
+    decl: WavePLC.Appendix.boundedMild_iff
+    kind: theorem
+    summary: "The wave equation with simple tests of bounded support is equivalent to the Daniell mild equation."
+    file: WavePLC/Appendix/Extension.lean
+    status: reusable
+  - id: wave-plc/nesting
+    decl: WavePLC.Domain.backward_closed
+    kind: theorem
+    summary: "Every earlier point of the closed cone remains in the backward region of the domain."
+    file: WavePLC/Geometry.lean
+    status: reusable
+  - id: wave-plc/kernel-line
+    decl: WavePLC.greenOne_power
+    kind: theorem
+    summary: "Evaluate the spatial integral of a positive power of the one-dimensional wave kernel."
+    file: WavePLC/Initial/One.lean
+    status: reusable
+  - id: wave-plc/kernel-plane
+    decl: WavePLC.greenTwo_mass
+    kind: theorem
+    summary: "Evaluate the spatial integral of a power strictly between zero and two of the planar wave kernel."
+    file: WavePLC/Radial.lean
+    status: reusable
+  - id: wave-plc/predictable
+    decl: WavePLC.chong_lemma_6_2
+    kind: theorem
+    summary: "Predictable modification for the Volterra integral in the homogeneous pure-jump setting of the notes."
+    file: WavePLC/ChongDaniell.lean
+    status: reusable
+  - id: wave-plc/moment-line
+    decl: WavePLC.Cutoff.convolution_one
+    kind: theorem
+    summary: "The truncated convolution on the line exists and satisfies the moment bound uniformly over domains and output points."
+    file: WavePLC/Cutoff/Convolution.lean
+    status: reusable
+  - id: wave-plc/moment-plane
+    decl: WavePLC.Cutoff.convolution_two
+    kind: theorem
+    summary: "The analogous planar estimate holds under the small-jump and drift hypotheses."
+    file: WavePLC/Cutoff/Convolution.lean
+    status: reusable
+  - id: wave-plc/picard-line
+    decl: WavePLC.Cutoff.fixed_cutoff_one
+    kind: theorem
+    summary: "At fixed cutoff one Picard sequence works for every finite order at least two on the line."
+    file: WavePLC/Cutoff/Iteration.lean
+    status: reusable
+  - id: wave-plc/picard-plane
+    decl: WavePLC.Cutoff.fixed_cutoff_two
+    kind: theorem
+    summary: "At fixed cutoff planar Picard iteration converges to the unique restricted solution."
+    file: WavePLC/Cutoff/Iteration.lean
+    status: reusable
+  - id: wave-plc/increment
+    decl: WavePLC.Cutoff.successive
+    kind: theorem
+    summary: "Factorial decay of the moments of the successive Picard differences on the cone."
+    file: WavePLC/Cutoff/Iteration.lean
+    status: reusable
+  - id: wave-plc/error
+    decl: WavePLC.Cutoff.error
+    kind: theorem
+    summary: "Factorial decay of the moment of the Picard error on the cone."
+    file: WavePLC/Cutoff/Iteration.lean
+    status: reusable
+  - id: wave-plc/iteration
+    decl: WavePLC.factorial_bound
+    kind: theorem
+    summary: "Successive integration over ordered times gives a factorial bound on the stopped moments."
+    file: WavePLC/Iteration.lean
+    status: reusable
+  - id: wave-plc/zero
+    decl: WavePLC.DifferenceStep.fixed_zero
+    kind: theorem
+    summary: "The stopped moment of a difference reproduced by one comparison step vanishes."
+    file: WavePLC/Iteration.lean
+    status: reusable
+  - id: wave-plc/consistent
+    decl: WavePLC.Cutoff.consistent_on_slab
+    kind: theorem
+    summary: "Fixed-cutoff solutions coincide up to the first jump omitted by the lower cutoff."
+    file: WavePLC/Cutoff/Slab.lean
+    status: reusable
+  - id: wave-plc/paste
+    decl: WavePLC.Cutoff.predictable_paste
+    kind: theorem
+    summary: "Pasting along the nondecreasing stopping times gives a predictable field."
+    file: WavePLC/Cutoff/Paste.lean
+    status: reusable
+  - id: wave-plc/agreement
+    decl: WavePLC.Cutoff.paste_agrees
+    kind: theorem
+    summary: "At each fixed point the pasted field agrees with the corresponding solution up to each cutoff time."
+    file: WavePLC/Cutoff/Paste.lean
+    status: reusable
+  - id: wave-plc/nested
+    decl: WavePLC.Cutoff.nested
+    kind: theorem
+    summary: "The solutions on nested domains agree at every fixed point of the smaller backward region."
+    file: WavePLC/Cutoff/Exhaustion.lean
+    status: reusable
+  - id: wave-plc/full
+    decl: WavePLC.Cutoff.Family.construct
+    kind: theorem
+    summary: "The family of restricted solutions defines a predictable solution of the full mild equation with the stopped bounds."
+    file: WavePLC/Cutoff/Representation.lean
+    status: reusable
+  - id: wave-plc/multiplier
+    decl: WavePLC.Appendix.multiplier
+    kind: theorem
+    summary: "A past event can be pulled out of a stochastic integral supported at later times."
+    file: WavePLC/Appendix/Multiplier.lean
+    status: reusable
+  - id: wave-plc/stopping
+    decl: WavePLC.Appendix.stop_at_input
+    kind: theorem
+    summary: "At a fixed observation time, stop the integrand at the random input time on the event that the observation precedes it or coincides with it."
+    file: WavePLC/Appendix/Stopping.lean
+    status: reusable
+  - id: wave-plc/mean
+    decl: WavePLC.Appendix.stopped_mean_le
+    kind: theorem
+    summary: "The Daniell mean of the omitted input is bounded by the probability of stopping before the observation."
+    file: WavePLC/Appendix/Stopping.lean
+    status: reusable
+  - id: wave-plc/mean-limit
+    decl: WavePLC.Appendix.stopped_mean_limit
+    kind: theorem
+    summary: "The Daniell mean of the part omitted by exhausting stopping times tends to zero at a fixed upper limit."
+    file: WavePLC/Appendix/Stopping.lean
+    status: reusable
+  - id: wave-plc/remove
+    decl: WavePLC.Appendix.remove_stopping
+    kind: theorem
+    summary: "Integrability for exhausting stopped inputs gives integrability and convergence to the full integral."
+    file: WavePLC/Appendix/Stopping.lean
+    status: reusable
+  - id: wave-plc/deletion-exists
+    decl: WavePLC.Appendix.cutoff_exists_iff
+    kind: theorem
+    summary: "Deleting finitely many large jumps on the bounded cylinder preserves integrability in both directions."
+    file: WavePLC/Appendix/Deletion.lean
+    status: reusable
+  - id: wave-plc/deletion
+    decl: WavePLC.Appendix.delete_jumps
+    kind: theorem
+    summary: "The difference of the two integrals is the sum over the deleted jumps."
+    file: WavePLC/Appendix/Deletion.lean
+    status: reusable
+  - id: wave-plc/local
+    decl: WavePLC.Appendix.local_identity
+    kind: theorem
+    summary: "Combine deletion and stopping for an arbitrary earlier stopping time and a fixed observation time."
+    file: WavePLC/Appendix/Deletion.lean
+    status: reusable

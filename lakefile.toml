@@ -1,0 +1,10 @@
+name = "WavePLC"
+defaultTargets = ["WavePLC"]
+
+[[require]]
+name = "LevyIntegration"
+git = "https://github.com/JuanJimenez961/levy-integration-lean.git"
+rev = "2ec8aeba8576a49f6a1e38d7976465952ac53681"
+
+[[lean_lib]]
+name = "WavePLC"

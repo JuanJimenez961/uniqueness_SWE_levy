@@ -1,0 +1,375 @@
+commit: e10a3a41424b36c125f28f97d042041a174ba0f6
+job-id: local-20261221T004627Z
+lean-toolchain: leanprover/lean4:v4.36.0
+mathlib-rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+levy-integration-rev: 2ec8aeba8576a49f6a1e38d7976465952ac53681
+checker: sh scripts/verify-export.sh + fresh Lean kernel + tracked source scan
+executor: isolated local build of WavePLC and LevyIntegration, pinned Mathlib artifacts
+lean-pkg-build: begin
+✔ [6443/6815] Built LevyIntegration.Moments (2.6s)
+✔ [6445/6815] Built LevyIntegration.Process.Uniform (2.5s)
+✔ [6447/6815] Built LevyIntegration.Variance.Extension (2.5s)
+✔ [6449/6815] Built LevyIntegration.Noise (1.6s)
+✔ [6451/6815] Built LevyIntegration.Integral (1.2s)
+✔ [6453/6815] Built LevyIntegration.NullTransfer (1.2s)
+✔ [6455/6815] Built LevyIntegration.TimeWindow (1.5s)
+✔ [6457/6815] Built LevyIntegration.LargeMarks (1.6s)
+✔ [6459/6815] Built LevyIntegration.Compensation (1.5s)
+✔ [6461/6815] Built LevyIntegration.Admissible (1.9s)
+✔ [6463/6815] Built LevyIntegration.Stopping (1.4s)
+✔ [6465/6815] Built LevyIntegration.AdaptedCounts (1.5s)
+✔ [6467/6815] Built LevyIntegration.Law.CountLaw (1.5s)
+✔ [6469/6815] Built LevyIntegration.Characteristic (1.3s)
+✔ [6471/6815] Built LevyIntegration.Predictable (1.3s)
+✔ [6473/6815] Built LevyIntegration.Law.Window (1.4s)
+✔ [6475/6815] Built LevyIntegration.Sample (1.6s)
+✔ [6477/6815] Built LevyIntegration.Approximants (1.7s)
+✔ [6479/6815] Built LevyIntegration.LevelPredictable (1.8s)
+✔ [6481/6815] Built LevyIntegration.Variance.Colored.Convolution (1.7s)
+✔ [6483/6815] Built LevyIntegration.CountFinite (1.1s)
+✔ [6485/6815] Built LevyIntegration.Law.JumpExponent (1.2s)
+✔ [6487/6815] Built LevyIntegration.Integrable (881ms)
+✔ [6489/6815] Built LevyIntegration.Scalar (1.3s)
+✔ [6491/6815] Built LevyIntegration.SmallPower (1.3s)
+✔ [6493/6815] Built LevyIntegration.LayerMoment (1.6s)
+✔ [6495/6815] Built LevyIntegration.PoissonCovariance (1.6s)
+✔ [6497/6815] Built LevyIntegration.Centered (1.1s)
+✔ [6499/6815] Built LevyIntegration.EventIsometry (1.4s)
+✔ [6501/6815] Built LevyIntegration.RealMark (1.5s)
+✔ [6503/6815] Built LevyIntegration.CenteredMoment (1.6s)
+✔ [6505/6815] Built LevyIntegration.SimpleIsometry (1.5s)
+✔ [6507/6815] Built LevyIntegration.Variance.Energy (1.5s)
+✔ [6509/6815] Built LevyIntegration.Correction (1.6s)
+✔ [6511/6815] Built LevyIntegration.Retained (1.6s)
+✔ [6513/6815] Built LevyIntegration.Isometry (1.4s)
+✔ [6515/6815] Built LevyIntegration.LocalMoment (1.2s)
+✔ [6517/6815] Built LevyIntegration.Linear (4.0s)
+✔ [6519/6815] Built LevyIntegration.Patch (1.5s)
+✔ [6521/6815] Built LevyIntegration.Variance.Centering (1.5s)
+✔ [6523/6815] Built LevyIntegration.MeanSquare (1.5s)
+✔ [6525/6815] Built LevyIntegration.Linearity (1.2s)
+✔ [6527/6815] Built LevyIntegration.CompensatedL2 (1.2s)
+✔ [6529/6815] Built LevyIntegration.BasicTheory (1.1s)
+✔ [6531/6815] Built LevyIntegration.PowerIntegral (1.9s)
+✔ [6533/6815] Built LevyIntegration.Variance.Mean (2.0s)
+✔ [6535/6815] Built LevyIntegration.Variance.Exact (2.1s)
+✔ [6537/6815] Built LevyIntegration.CapTriangle (2.4s)
+✔ [6539/6815] Built LevyIntegration.CanonicalBase (2.5s)
+✔ [6541/6815] Built LevyIntegration.OnePoint (2.5s)
+✔ [6543/6815] Built LevyIntegration.Continuity (2.7s)
+✔ [6545/6815] Built LevyIntegration.CharacteristicDCT (2.8s)
+✔ [6547/6815] Built LevyIntegration.SimpleFields (2.8s)
+✔ [6549/6815] Built LevyIntegration.Rademacher (2.8s)
+✔ [6551/6815] Built LevyIntegration.CellPartition (1.8s)
+✔ [6553/6815] Built LevyIntegration.Canonical (1.9s)
+✔ [6555/6815] Built LevyIntegration.Process.Tail (1.8s)
+✔ [6557/6815] Built LevyIntegration.CellSimple (1.9s)
+✔ [6559/6815] Built LevyIntegration.Majorants (1.0s)
+✔ [6561/6815] Built LevyIntegration.DaniellMean (2.0s)
+✔ [6563/6815] Built LevyIntegration.CellSums (1.7s)
+✔ [6565/6815] Built LevyIntegration.SimpleLinear (2.1s)
+✔ [6567/6815] Built LevyIntegration.IndicatorBasis (1.3s)
+✔ [6569/6815] Built LevyIntegration.Daniell (1.2s)
+✔ [6571/6815] Built LevyIntegration.CellExistence (1.3s)
+✔ [6573/6815] Built LevyIntegration.Basis (1.2s)
+✔ [6575/6815] Built LevyIntegration.Process.Stopping (1.2s)
+✔ [6577/6815] Built LevyIntegration.Extension (1.4s)
+✔ [6579/6815] Built LevyIntegration.Process.Adapted (1.6s)
+✔ [6581/6815] Built LevyIntegration.Process.Maximal (1.5s)
+✔ [6583/6815] Built LevyIntegration.Process.Interval (1.8s)
+✔ [6585/6815] Built LevyIntegration.SampleFatou (2.6s)
+✔ [6586/6815] Built LevyIntegration.CutoffError (2.7s)
+✔ [6588/6815] Built LevyIntegration.SignMean (2.7s)
+✔ [6591/6815] Built LevyIntegration.SquareClock (2.7s)
+✔ [6593/6815] Built LevyIntegration.Collision (2.9s)
+✔ [6595/6815] Built LevyIntegration.CellDrift (2.8s)
+✔ [6597/6815] Built LevyIntegration.OnePerCell (2.9s)
+✔ [6599/6815] Built LevyIntegration.DominatedMean (2.0s)
+✔ [6601/6815] Built LevyIntegration.Process.StoppedGap (2.6s)
+✔ [6603/6815] Built LevyIntegration.Process.CutoffPaths (2.0s)
+✔ [6605/6815] Built LevyIntegration.Process.Approximation (1.5s)
+✔ [6607/6815] Built LevyIntegration.DriftNoise (1.7s)
+✔ [6609/6815] Built LevyIntegration.JumpMean (1.6s)
+✔ [6611/6815] Built LevyIntegration.ReverseCompensation (1.8s)
+✔ [6613/6815] Built LevyIntegration.Process.Ucp (1.4s)
+✔ [6615/6815] Built LevyIntegration.Process.Integral (1.2s)
+✔ [6617/6815] Built LevyIntegration.DriftNecessity (1.2s)
+✔ [6619/6815] Built LevyIntegration.Process.Cadlag (1.2s)
+✔ [6621/6815] Built LevyIntegration.Process.StoppedValue (1.2s)
+✔ [6623/6815] Built LevyIntegration.Necessity (1.1s)
+✔ [6625/6815] Built LevyIntegration.Process (987ms)
+✔ [6627/6815] Built LevyIntegration.DaniellCriterion (1.2s)
+✔ [6629/6815] Built LevyIntegration.WindowMean (1.3s)
+✔ [6631/6815] Built LevyIntegration.Variance.White (1.1s)
+✔ [6633/6815] Built LevyIntegration.Algebra.Linear (1.2s)
+✔ [6635/6815] Built LevyIntegration.Algebra.Integral (1.1s)
+✔ [6637/6815] Built LevyIntegration.Variance.Covariance (1.1s)
+✔ [6639/6815] Built LevyIntegration.Algebra.Deterministic (1.1s)
+✔ [6641/6815] Built LevyIntegration.Variance.Operator (1.6s)
+✔ [6643/6815] Built LevyIntegration.Law.Deterministic (1.4s)
+✔ [6645/6815] Built LevyIntegration.Variance.Test (1.5s)
+✔ [6647/6815] Built LevyIntegration.Variance.Martingale (2.9s)
+✔ [6649/6815] Built LevyIntegration.Law.Exponent (1.1s)
+✔ [6651/6815] Built LevyIntegration.Variance.Bracket (1.3s)
+✔ [6653/6815] Built LevyIntegration.Variance.Colored.Basic (1.3s)
+✔ [6655/6815] Built LevyIntegration.Law.Independence (1.3s)
+✔ [6657/6815] Built LevyIntegration.Variance.Process (1.3s)
+✔ [6659/6815] Built LevyIntegration.Variance.Colored.Test (1.4s)
+✔ [6661/6815] Built LevyIntegration.Variance.Colored.Completion (1.6s)
+✔ [6663/6815] Built LevyIntegration.Variance.Colored.Process (1.3s)
+✔ [6665/6815] Built LevyIntegration.Variance.Colored.Kernel (1.5s)
+✔ [6667/6815] Built LevyIntegration.Variance.Colored.Examples (1.6s)
+✔ [6669/6815] Built LevyIntegration.Variance.Colored (856ms)
+✔ [6671/6815] Built LevyIntegration.Variance (834ms)
+✔ [6673/6815] Built LevyIntegration (831ms)
+✔ [6675/6815] Built WavePLC.Geometry (912ms)
+✔ [6677/6815] Built WavePLC.Index (981ms)
+✔ [6679/6815] Built WavePLC.Stopping (962ms)
+✔ [6681/6815] Built WavePLC.Marks (975ms)
+✔ [6683/6815] Built WavePLC.Power (969ms)
+✔ [6685/6815] Built WavePLC.Energy (1.4s)
+✔ [6687/6815] Built WavePLC.Radial (1.3s)
+✔ [6689/6815] Built WavePLC.Estimate (1.2s)
+✔ [6691/6815] Built WavePLC.Selection (1.2s)
+✔ [6693/6815] Built WavePLC.High.Window (1.2s)
+✔ [6695/6815] Built WavePLC.Versions (1.3s)
+✔ [6697/6815] Built WavePLC.Kernel (1.4s)
+✔ [6699/6815] Built WavePLC.Weight (1.2s)
+✔ [6701/6815] Built WavePLC.Rectangles (1.4s)
+✔ [6703/6815] Built WavePLC.FirstJump (1.4s)
+✔ [6705/6815] Built WavePLC.Chong (1.4s)
+✔ [6707/6815] Built WavePLC.High.Count (1.5s)
+✔ [6709/6815] Built WavePLC.Cutoff.Noise (1.4s)
+✔ [6711/6815] Built WavePLC.ClockFormula (1.3s)
+✔ [6713/6815] Built WavePLC.ChongDaniell (1.4s)
+✔ [6715/6815] Built WavePLC.Equation (1.4s)
+✔ [6717/6815] Built WavePLC.Cutoff.Admissible (1.3s)
+✔ [6719/6815] Built WavePLC.High.Square (1.5s)
+✔ [6721/6815] Built WavePLC.Bounds (1.5s)
+✔ [6723/6815] Built WavePLC.Cutoff.Tail (1.5s)
+✔ [6725/6815] Built WavePLC.High.Past (1.4s)
+✔ [6727/6815] Built WavePLC.Initial.Velocity (1.7s)
+✔ [6729/6815] Built WavePLC.Contraction (1.3s)
+✔ [6731/6815] Built WavePLC.Cutoff.Deletion (1.3s)
+✔ [6733/6815] Built WavePLC.High.Bracket (1.4s)
+✔ [6735/6815] Built WavePLC.Initial.Data (1.3s)
+✔ [6737/6815] Built WavePLC.Iteration (1.3s)
+✔ [6739/6815] Built WavePLC.High.Scale (1.5s)
+✔ [6741/6815] Built WavePLC.Initial.One (1.5s)
+✔ [6743/6815] Built WavePLC.Initial.Disk (1.5s)
+✔ [6745/6815] Built WavePLC.Uniqueness (1.3s)
+✔ [6747/6815] Built WavePLC.High.Step (1.4s)
+✔ [6749/6815] Built WavePLC.Initial.Two (1.4s)
+✔ [6751/6815] Built WavePLC.Picard (1.1s)
+✔ [6753/6815] Built WavePLC.High.Absorb (1.1s)
+✔ [6755/6815] Built WavePLC.Convergence (1.1s)
+✔ [6757/6815] Built WavePLC.High.Dyadic (1.0s)
+✔ [6759/6815] Built WavePLC.Existence (1.0s)
+✔ [6761/6815] Built WavePLC.High.Retained (1.1s)
+✔ [6763/6815] Built WavePLC.Restriction (1.1s)
+✔ [6765/6815] Built WavePLC.High.Estimate (1.0s)
+✔ [6767/6815] Built WavePLC.Cutoff.Consistency (1.2s)
+✔ [6769/6815] Built WavePLC.High.Split (1.3s)
+✔ [6771/6815] Built WavePLC.Cutoff.Slab (1.1s)
+✔ [6773/6815] Built WavePLC.High.Interpolation (1.2s)
+✔ [6775/6815] Built WavePLC.Cutoff.Paste (1.1s)
+✔ [6777/6815] Built WavePLC.Dimensions (1.3s)
+✔ [6779/6815] Built WavePLC.Cutoff.Convolution (1.3s)
+✔ [6781/6815] Built WavePLC.Cutoff.Local (1.1s)
+✔ [6783/6815] Built WavePLC.Daniell (1.0s)
+✔ [6785/6815] Built WavePLC.Cutoff.Exhaustion (1.0s)
+✔ [6787/6815] Built WavePLC.Domains (1.2s)
+✔ [6789/6815] Built WavePLC.Appendix.Mean (1.3s)
+✔ [6791/6815] Built WavePLC.Cutoff.Representation (1.1s)
+✔ [6793/6815] Built WavePLC.Appendix.Extension (1.1s)
+✔ [6795/6815] Built WavePLC.Statements (1.2s)
+✔ [6797/6815] Built WavePLC.Cutoff.Iteration (1.3s)
+✔ [6799/6815] Built WavePLC.Appendix.Stopping (1.1s)
+✔ [6801/6815] Built WavePLC.Examples.Drift (1.3s)
+✔ [6803/6815] Built WavePLC.SpatialClock (1.4s)
+✔ [6805/6815] Built WavePLC.Appendix.Deletion (1.3s)
+✔ [6807/6815] Built WavePLC.Appendix.Multiplier (1.3s)
+✔ [6809/6815] Built WavePLC.Examples.Normalization (1.3s)
+✔ [6811/6815] Built WavePLC.Examples.Constant (907ms)
+✔ [6813/6815] Built WavePLC (873ms)
+Build completed successfully (6815 jobs).
+All 69 source modules are imported by WavePLC.
+Checked 1108 WavePLC declarations and 1253 LevyIntegration declarations.
+Axioms used across both libraries: [Quot.sound, Classical.choice, propext].
+'WavePLC.SPA.theorem_3_1a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WavePLC.SPA.theorem_3_1b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WavePLC.SPA.theorem_3_1b_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WavePLC.SPA.remark_3_2_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WavePLC.SPA.remark_3_2_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WavePLC.SPA.theorem_3_3_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WavePLC.SPA.theorem_3_3_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WavePLC.SPA.remark_3_4_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WavePLC.SPA.remark_3_4_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WavePLC.chong_lemma_6_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WavePLC.Cutoff.local_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WavePLC.Cutoff.convolution_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WavePLC.Cutoff.convolution_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WavePLC.Cutoff.singleton_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WavePLC.Domain.backward_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WavePLC.greenOne_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WavePLC.greenTwo_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WavePLC.Cutoff.fixed_cutoff_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WavePLC.Cutoff.fixed_cutoff_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WavePLC.simplex_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WavePLC.factorial_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WavePLC.DifferenceStep.fixed_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WavePLC.High.moment_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WavePLC.Cutoff.Family.construct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WavePLC.Cutoff.Family.moments_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WavePLC.Appendix.boundedMild_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WavePLC.Appendix.stop_at_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WavePLC.Appendix.stopped_mean_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WavePLC.Appendix.stopped_mean_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WavePLC.Appendix.remove_stopping' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WavePLC.Appendix.delete_jumps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WavePLC.Appendix.local_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WavePLC.tau_eq_paperClock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WavePLC.tau_tie_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WavePLC.unique_on_domains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WavePLC.Examples.line_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WavePLC.Examples.plane_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WavePLC.tau_survival' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WavePLC.tau_escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WavePLC.spatial_clocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WavePLC.daniell_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LevyIntegration.Noise.daniell_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LevyIntegration.Noise.extension_iff_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WavePLC.tau_stopping' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WavePLC.tau_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WavePLC.tau_domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WavePLC.DataOne.freeWave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WavePLC.DataTwo.freeWave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WavePLC.Cutoff.successive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WavePLC.Cutoff.error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WavePLC.Cutoff.consistent_on_slab' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WavePLC.Cutoff.predictable_paste' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WavePLC.Cutoff.paste_agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WavePLC.Cutoff.nested' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WavePLC.Appendix.multiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WavePLC.Appendix.cutoff_exists_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+WavePLC.DaniellMild.{u_1} {d : ℕ} {Ω : Type u_1} [MeasurableSpace Ω] {P : Measure Ω} (ξ : Noise d P)
+  (G : ℝ → Space d → ℝ) (w : Point d → ℝ) (σ : ℝ → ℝ) (T : ℝ) (u : RF d Ω) : Prop
+WavePLC.InClass.{u_1} {d : ℕ} {Ω : Type u_1} [MeasurableSpace Ω] {P : Measure Ω} (ξ : Noise d P) (T p : ℝ)
+  (u : RF d Ω) : Prop
+WavePLC.OnDomains.{u_1} {d : ℕ} {Ω : Type u_1} [MeasurableSpace Ω] {P : Measure Ω} (ξ : Noise d P) (T p : ℝ)
+  (u : RF d Ω) : Prop
+WavePLC.Modification.{u_1} {d : ℕ} {Ω : Type u_1} [MeasurableSpace Ω] (P : Measure Ω) (T : ℝ) (u v : RF d Ω) : Prop
+WavePLC.SPA.theorem_3_1a.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {P : Measure Ω} {T : ℝ} {σ : ℝ → ℝ} {L : ℝ≥0}
+  {u₀ v₀ : Space 1 → ℝ} (Z : Noise 1 P) (hT : 0 < T) (h₀ : DataOne u₀ v₀) (hl : LipschitzWith L σ) :
+  ∃ u,
+    DaniellMild Z greenOne (free greenOne u₀ v₀) σ T u ∧
+      (∀ (x : Space 1), ∀ᵐ (ω : Ω) ∂P, u ((0, x), ω) = u₀ x) ∧
+        (∀ (p : ℝ), 2 ≤ p → InClass Z T p u) ∧
+          ∀ (v : RF 1 Ω), DaniellMild Z greenOne (free greenOne u₀ v₀) σ T v → OnDomains Z T 2 v → Modification P T u v
+WavePLC.SPA.theorem_3_1b.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {P : Measure Ω} {p T : ℝ} {σ : ℝ → ℝ} {L : ℝ≥0}
+  {u₀ v₀ : Space 2 → ℝ} (Z : Noise 2 P) (hT : 0 < T) (h₀ : DataTwo u₀ v₀) (hl : LipschitzWith L σ) (hp : 0 < p)
+  (hp2 : p < 2) (hm : smallMoment Z.ν p ≠ ∞) (hd : p < 1 → Z.b = ∫ (z : ℝ) in {z | |z| ≤ 1}, z ∂Z.ν) :
+  ∃ u,
+    DaniellMild Z greenTwo (free greenTwo u₀ v₀) σ T u ∧
+      (∀ (x : Space 2), ∀ᵐ (ω : Ω) ∂P, u ((0, x), ω) = u₀ x) ∧
+        InClass Z T p u ∧
+          ∀ (v : RF 2 Ω), DaniellMild Z greenTwo (free greenTwo u₀ v₀) σ T v → OnDomains Z T p v → Modification P T u v
+WavePLC.SPA.remark_3_2_one.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {P : Measure Ω} {T : ℝ} {σ : ℝ → ℝ} {L : ℝ≥0}
+  {Z : Noise 1 P} {u₀ v₀ : Space 1 → ℝ} {u : RF 1 Ω} (h₀ : DataOne u₀ v₀) (hl : LipschitzWith L σ)
+  (hu : DaniellMild Z greenOne (free greenOne u₀ v₀) σ T u) (hc : InClass Z T 2 u) (D : Domain 1) :
+  ∃ v,
+    IsRestricted Z waveOne (free greenOne u₀ v₀) σ T D v ∧
+      (∀ (p : ℝ), 2 ≤ p → RestrictedClass Z T p D v) ∧
+        (∀ a ∈ D.cone T, atPoint u a =ᵐ[P] atPoint v a) ∧
+          ∀ (z : RF 1 Ω),
+            IsRestricted Z waveOne (free greenOne u₀ v₀) σ T D z → RestrictedClass Z T 2 D z → Modification P T v z
+WavePLC.SPA.remark_3_2_two.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {P : Measure Ω} {p T : ℝ} {σ : ℝ → ℝ} {L : ℝ≥0}
+  {Z : Noise 2 P} {u₀ v₀ : Space 2 → ℝ} {u : RF 2 Ω} (h₀ : DataTwo u₀ v₀) (hl : LipschitzWith L σ) (hs : SmallJumps Z p)
+  (hp : p < 2) (hu : DaniellMild Z greenTwo (free greenTwo u₀ v₀) σ T u) (hc : InClass Z T p u) (D : Domain 2) :
+  ∃ v,
+    IsRestricted Z waveTwo (free greenTwo u₀ v₀) σ T D v ∧
+      RestrictedClass Z T p D v ∧
+        (∀ a ∈ D.cone T, atPoint u a =ᵐ[P] atPoint v a) ∧
+          ∀ (z : RF 2 Ω),
+            IsRestricted Z waveTwo (free greenTwo u₀ v₀) σ T D z → RestrictedClass Z T p D z → Modification P T v z
+WavePLC.SPA.theorem_3_3_one.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {P : Measure Ω} {p T : ℝ} {σ : ℝ → ℝ} {L : ℝ≥0}
+  {η : ℕ → Clock Ω} {Z : Noise 1 P} {u₀ v₀ : Space 1 → ℝ} {u v : RF 1 Ω} (hp : 2 ≤ p) (hl : LipschitzWith L σ)
+  (hu : DaniellMild Z greenOne (free greenOne u₀ v₀) σ T u) (hc : InClass Z T 2 u)
+  (hv : DaniellMild Z greenOne (free greenOne u₀ v₀) σ T v) (hη : OtherClocks Z η)
+  (hb : ∀ (j : ℕ), 1 ≤ j → ∀ (R : ℝ), 0 < R → BoundedOn P (η j) p (Set.Icc 0 T ×ˢ Metric.closedBall 0 R) v) :
+  Modification P T u v
+WavePLC.SPA.theorem_3_3_two.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {P : Measure Ω} {p T : ℝ} {σ : ℝ → ℝ} {L : ℝ≥0}
+  {η : ℕ → Clock Ω} {Z : Noise 2 P} {u₀ v₀ : Space 2 → ℝ} {u v : RF 2 Ω} (hs : SmallJumps Z p) (hp : p < 2)
+  (hl : LipschitzWith L σ) (hu : DaniellMild Z greenTwo (free greenTwo u₀ v₀) σ T u) (hc : InClass Z T p u)
+  (hv : DaniellMild Z greenTwo (free greenTwo u₀ v₀) σ T v) (hη : OtherClocks Z η)
+  (hb : ∀ (j : ℕ), 1 ≤ j → ∀ (R : ℝ), 0 < R → BoundedOn P (η j) p (Set.Icc 0 T ×ˢ Metric.closedBall 0 R) v) :
+  Modification P T u v
+WavePLC.SPA.remark_3_4_one.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {P : Measure Ω} {p T q α : ℝ} {σ : ℝ → ℝ} {L : ℝ≥0}
+  {Z : Noise 1 P} {u₀ v₀ : Space 1 → ℝ} {u v : RF 1 Ω} (hq : 0 < q) (hα : 1 / q < α) (hf : tailMoment Z.ν q ≠ ∞)
+  (hp : max q 2 ≤ p) (hl : LipschitzWith L σ) (hu : DaniellMild Z greenOne (free greenOne u₀ v₀) σ T u)
+  (hc : InClass Z T 2 u) (hv : DaniellMild Z greenOne (free greenOne u₀ v₀) σ T v)
+  (hb :
+    ∀ (j : ℕ),
+      1 ≤ j → ∀ (R : ℝ), 0 < R → BoundedOn P (WavePLC.spatial Z α j) p (Set.Icc 0 T ×ˢ Metric.closedBall 0 R) v) :
+  Modification P T u v
+WavePLC.SPA.remark_3_4_two.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {P : Measure Ω} {p T q α : ℝ} {σ : ℝ → ℝ} {L : ℝ≥0}
+  {Z : Noise 2 P} {u₀ v₀ : Space 2 → ℝ} {u v : RF 2 Ω} (hq : q ∈ Set.Ioc 0 p) (hα : 2 / q < α)
+  (hf : tailMoment Z.ν q ≠ ∞) (hs : SmallJumps Z p) (hp : p < 2) (hl : LipschitzWith L σ)
+  (hu : DaniellMild Z greenTwo (free greenTwo u₀ v₀) σ T u) (hc : InClass Z T p u)
+  (hv : DaniellMild Z greenTwo (free greenTwo u₀ v₀) σ T v)
+  (hb :
+    ∀ (j : ℕ),
+      1 ≤ j → ∀ (R : ℝ), 0 < R → BoundedOn P (WavePLC.spatial Z α j) p (Set.Icc 0 T ×ˢ Metric.closedBall 0 R) v) :
+  Modification P T u v
+WavePLC.chong_lemma_6_2.{u_1} {d : ℕ} {Ω : Type u_1} [MeasurableSpace Ω] {P : Measure Ω} {ξ : Noise d P}
+  {K : Point d × Point d → ℝ} {H : RF d Ω} (hK : Measurable K) (hf : NoFuture K) (hH : ξ.Predictable H) :
+  ∃ X,
+    ExtendedPredictable ξ X ∧
+      (∀ (a : Point d) (I : Ω → ℝ), ξ.Extension (sectionInput K H a) I → ∀ᵐ (ω : Ω) ∂P, X (a, ω) = ↑(I ω)) ∧
+        ∀ a ∉ sectionDomain ξ K H, ∀ (ω : Ω), X (a, ω) = ⊤
+WavePLC.Appendix.stop_at_input.{u_1} {d : ℕ} {Ω : Type u_1} [MeasurableSpace Ω] {P : Measure Ω} {ξ : Noise d P}
+  {τ : Clock Ω} {H : RF d Ω} {I : Ω → ℝ} {t : ℝ≥0} (hH : ξ.Predictable H) (hτ : IsStoppingTime ξ.F τ)
+  (hi : Appendix.BoundedExtension ξ (Noise.upTo t H) I) :
+  ∃ J,
+    Appendix.BoundedExtension ξ (Noise.upTo t (Noise.stopAt τ H)) J ∧
+      (before τ ↑t).indicator I =ᵐ[P] (before τ ↑t).indicator J
+WavePLC.Appendix.stopped_mean_limit.{u_1} {d : ℕ} {Ω : Type u_1} [MeasurableSpace Ω] {P : Measure Ω} {ξ : Noise d P}
+  {η : ℕ → Clock Ω} (hη : OtherClocks ξ η) (H : RF d Ω) (t : ℝ≥0) :
+  Filter.Tendsto (fun j => Appendix.boundedMean ξ (Noise.upTo t H - Noise.upTo t (Noise.stopAt (η j) H))) Filter.atTop
+    (nhds 0)
+WavePLC.Appendix.remove_stopping.{u_1} {d : ℕ} {Ω : Type u_1} [MeasurableSpace Ω] {P : Measure Ω} {ξ : Noise d P}
+  {H : RF d Ω} {t : ℝ≥0} {η : ℕ → Clock Ω} (hH : ξ.Predictable H) (hη : OtherClocks ξ η) {Y : ℕ → Ω → ℝ}
+  (hY : ∀ (j : ℕ), Appendix.BoundedExtension ξ (Noise.upTo t (Noise.stopAt (η j) H)) (Y j)) :
+  ∃ I,
+    Appendix.BoundedExtension ξ (Noise.upTo t H) I ∧
+      (∀ᵐ (ω : Ω) ∂P, ∀ᶠ (j : ℕ) in Filter.atTop, Y j ω = I ω) ∧ TendstoInMeasure P Y Filter.atTop I
+WavePLC.Appendix.local_identity.{u_1} {d : ℕ} {Ω : Type u_1} [MeasurableSpace Ω] {P : Measure Ω} {ξ : Noise d P} {T : ℝ}
+  {D : Domain d} {n : ℕ} {τ : Clock Ω} {H : RF d Ω} {I : Ω → ℝ} {t : ℝ≥0} (hH : ξ.Predictable H)
+  (h : Appendix.InWindow D T (Noise.upTo t H)) (hn : 1 ≤ n) (hi : Appendix.BoundedExtension ξ (Noise.upTo t H) I)
+  (hτ : IsStoppingTime ξ.F τ) (hle : τ ≤ tau ξ D T n) :
+  ∃ J,
+    Appendix.BoundedExtension (Cutoff.trim ξ n) (Noise.upTo t (Noise.stopAt τ H)) J ∧
+      (before τ ↑t).indicator I =ᵐ[P] (before τ ↑t).indicator J
+'WavePLC.SPA.theorem_3_1a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WavePLC.SPA.theorem_3_1b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WavePLC.SPA.theorem_3_3_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WavePLC.SPA.theorem_3_3_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exporting 629 named WavePLC theorems with their dependencies.
+Lean default kernel accepts the solution
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 53373 declarations with no errors
+con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-leche: accepted 51291 declarations (--verified)
+Fresh kernel command: lake env leanchecker --fresh --verbose WavePLC
+replaying WavePLC with --fresh
+PASS fresh kernel replay
+lean-pkg-build: end
+Source scan of tracked Lean files
+sorry-count: 0
+No nonstandard axioms were found by Audit.lean.
+PASS clean working tree at e10a3a41424b36c125f28f97d042041a174ba0f6

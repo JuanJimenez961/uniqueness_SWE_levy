@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "Please cite the article below and identify the WavePLC revision used to check the proofs."
+type: software
+title: "WavePLC. Existence and uniqueness of the stochastic wave equation in d = 1 and 2 driven by a Lévy basis"
+authors:
+  - family-names: "Jiménez"
+    given-names: "Juan J."
+abstract: "Lean 4 proofs of existence and uniqueness for the stochastic wave equation in dimensions 1 and 2, with illustrated notes and a verification record for Section 3 of Jiménez (2024), DOI 10.1016/j.spa.2024.104479."
+keywords:
+  - Lean 4
+  - stochastic wave equation
+  - Lévy basis
+  - past light cone
+  - stochastic integration
+preferred-citation:
+  type: article
+  authors:
+    - family-names: "Jiménez"
+      given-names: "Juan J."
+  title: "Stochastic wave equation with heavy-tailed noise: Uniqueness of solutions and past light-cone property"
+  journal: "Stochastic Processes and their Applications"
+  volume: 178
+  year: 2024
+  doi: "10.1016/j.spa.2024.104479"
+  notes: "Article 104479."

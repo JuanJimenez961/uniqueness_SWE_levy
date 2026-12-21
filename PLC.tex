@@ -1,0 +1,1987 @@
+% PLC.tex. Standalone notes. Compile three times with pdfLaTeX.
+% The cone, diagrams, QR code and bibliography are all in this file.
+% Scope: Jimenez, SPA 178 (2024), 104479, Section 3.
+% The theorem and remark numbers in Section 3 follow the supplied manuscript.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[left=24mm,right=24mm,top=23mm,bottom=23mm,headheight=15pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newpxtext,newpxmath}
+\usepackage[scale=.97]{sourcesans}
+\usepackage{microtype,xcolor,tikz,titlesec,fancyhdr,enumitem}
+\usepackage{longtable,booktabs,array,etoolbox,tikzpagenodes}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[unicode,pdfencoding=auto,psdextra]{hyperref}
+\usepackage{qrcode}
+\definecolor{SeaDot}{HTML}{006B77}
+\definecolor{GoldDot}{HTML}{DD8525}
+\definecolor{Ink}{HTML}{122F42}
+\definecolor{Teal}{HTML}{006765}
+\definecolor{Sea}{HTML}{188783}
+\definecolor{Copper}{HTML}{B3562A}
+\definecolor{Stone}{HTML}{526877}
+\definecolor{Mist}{HTML}{D6EBE8}
+\hypersetup{colorlinks=true,linkcolor=Teal,citecolor=Teal,urlcolor=Teal,
+ pdftitle={PLC. Existence and uniqueness of the stochastic wave equation in d = 1 and 2 driven by a Lévy basis},
+ pdfauthor={Juan Jimenez},
+ pdfsubject={Past light-cone property. Notes on Section 3 of Jiménez (2024)},
+ bookmarksnumbered=true,bookmarksdepth=2,bookmarksopen=true,bookmarksopenlevel=1}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2.1pt plus .4pt}
+\linespread{1.065}
+\setlength{\emergencystretch}{1.2em}
+\setlist{leftmargin=*,topsep=4pt,itemsep=2pt,parsep=0pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\textcolor{Teal}{\bfseries PLC}\quad
+ \textcolor{Stone}{\nouppercase{\rightmark}}}
+\fancyhead[R]{\sffamily\small\color{Stone}Past light-cone property}
+\fancyfoot[C]{\sffamily\small\color{Ink}\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+
+\titleformat{\section}{\sffamily\bfseries\color{Ink}\fontsize{20}{23}\selectfont}
+  {\color{Teal}\thesection}{.65em}{}
+\titlespacing*{\section}{0pt}{0pt}{10pt}
+\newcommand{\topic}[1]{\par\medskip\noindent{\sffamily\bfseries\color{Teal}#1}\enspace}
+\newtheoremstyle{result}{7pt plus 2pt}{6pt plus 2pt}{\itshape}{}%
+  {\sffamily\bfseries\color{Ink}}{.}{.5em}{}
+\newtheoremstyle{note}{7pt plus 2pt}{6pt plus 2pt}{}{}%
+  {\sffamily\bfseries\color{Ink}}{.}{.5em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{note}
+\newtheoremstyle{principal}{12pt plus 2pt}{6pt plus 1pt}{}{}%
+  {\sffamily\bfseries\color{Teal}\large}{.}{\newline}{}
+\theoremstyle{principal}
+\newtheorem{principal}{Theorem}
+\renewcommand{\theprincipal}{3.\arabic{principal}}
+\theoremstyle{note}
+\newtheorem{property}[principal]{Remark}
+\numberwithin{equation}{section}
+\renewcommand{\qedsymbol}{\textcolor{Teal}{\ensuremath{\square}}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\F}{\mathcal F}
+\newcommand{\B}{\mathcal B}
+\newcommand{\K}{\mathcal K}
+\newcommand{\C}{\mathcal C}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\Rz}{\mathbb R_*}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Jt}{\widetilde J}
+\newcommand{\LN}{\overline\Lambda_N}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\dsdy}{\,\mathrm ds\,\mathrm dy}
+\newcommand{\as}{\quad\PP\text{-a.s.}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\vnu}{\nu(\mathrm dz)}
+\newcommand{\spa}[1]{\cite[#1]{Jimenez}}
+\newcommand{\doiSPA}{https://doi.org/10.1016/j.spa.2024.104479}
+
+\definecolor{Ivory}{HTML}{FAF9F4}
+\definecolor{Sand}{HTML}{F9E8D9}
+\definecolor{Faint}{HTML}{EDF6F5}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\panel}[2]{%
+  \par\noindent\pdfbookmark[2]{#1}{#2}%
+  {\sffamily\bfseries\color{Ink}\fontsize{15.5}{19}\selectfont #1\par}%
+  \vspace{6pt}\noindent\ignorespaces}
+\newcommand{\stage}[2]{\clearpage\panel{#1}{#2}}
+\newcommand{\figtext}[2]{\par\vspace{4pt}\refstepcounter{figure}\label{#1}%
+ \noindent\begin{minipage}{.955\linewidth}\small
+ {\sffamily\bfseries\color{Teal}Figure~\thefigure.}\enspace #2\end{minipage}\par}
+\tikzset{
+ plcaxis/.style={Ink!85,line width=.55pt,-{Stealth[length=1.9mm]}},
+ plcguide/.style={Stone!68,densely dashed,line width=.45pt},
+ plcedge/.style={Teal,line width=.9pt,line join=round},
+ plcrad/.style={Teal,line width=.65pt,{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]}},
+ plcdot/.style={circle,draw=white,line width=.5pt,fill=Copper,inner sep=0pt,minimum size=4.9pt},
+ plctag/.style={font=\small\sffamily\bfseries,text=Teal},
+ plcpoint/.style={circle,draw=Teal,fill=white,line width=.85pt,inner sep=0pt,minimum size=4.7pt}
+}
+% Margin links and the coverage table in Appendix B. The status is
+% entered once, at the marked statement. The table reads the same value.
+\titleformat{\subsection}{\sffamily\bfseries\large\color{Teal}}
+  {\thesubsection}{.65em}{}
+\titlespacing*{\subsection}{0pt}{9pt}{5pt}
+\makeatletter
+\let\lean@pending\@empty
+\newcommand{\LeanRecordStatus}[2]{%
+  \expandafter\gdef\csname lean@recorded@#1\endcsname{#2}}
+\newcommand{\LeanSaveStatus}[2]{%
+  \if@filesw\immediate\write\@auxout{\string\LeanRecordStatus{#1}{#2}}\fi
+  \expandafter\gdef\csname lean@status@#1\endcsname{#2}}
+\newcommand{\LeanMark}[2]{\LeanSaveStatus{#1}{#2}\gdef\lean@pending{#1}}
+\newcommand{\LeanStatus}[1]{\csname lean@status@#1\endcsname}
+\newcommand{\LeanRowStatus}[1]{%
+  \ifcsname lean@status@#1\endcsname\LeanStatus{#1}%
+  \else\ifcsname lean@recorded@#1\endcsname\csname lean@recorded@#1\endcsname
+  \else\textbf{??}\fi\fi}
+\newcommand{\LeanInk}[1]{%
+  \ifdefstring{#1}{Covered}{\color{Teal}}{\color{Copper}}}
+\newcommand{\LeanStatusText}[1]{%
+  \begingroup\edef\lean@value{\LeanRowStatus{#1}}\LeanInk{\lean@value}%
+  \sffamily\lean@value\endgroup}
+\newcommand{\LeanStamp}[1]{%
+  \normalfont\sffamily\scriptsize
+  \begin{tabular}[t]{@{}r@{}}
+    \hyperlink{coverage.#1}{\bfseries Lean}\\[-2pt]
+    \hyperlink{coverage.#1}{\LeanStatusText{#1}}%
+  \end{tabular}}
+\let\lean@plainhead\thmhead@plain
+\renewcommand{\thmhead@plain}[3]{%
+  \ifx\lean@pending\@empty\else
+    \makebox[0pt][r]{\smash{\LeanStamp{\lean@pending}}\hspace{3mm}}%
+    \global\let\lean@pending\@empty
+  \fi
+  \lean@plainhead{#1}{#2}{#3}}
+\let\thmhead\thmhead@plain
+\newcommand{\LeanMarkDisplay}[2]{%
+  \ifmeasuring@\else
+    \LeanSaveStatus{#1}{#2}%
+    \tikz[remember picture,overlay]{%
+      \node[anchor=east,inner sep=0pt,outer sep=0pt,xshift=-3mm] at
+        (current page text area.west |- 0,0.25em) {\LeanStamp{#1}};}%
+  \fi}
+\makeatother
+\newcommand{\LeanDecl}[1]{{\footnotesize\ttfamily\color{Ink}\detokenize{#1}}}
+\newcommand{\LeanTarget}[1]{%
+  \raisebox{1.15em}[0pt][0pt]{\hypertarget{coverage.#1}{}}}
+\newcommand{\LeanRow}[3]{%
+  \LeanTarget{#2}\hyperref[#2]{#1~\ref*{#2}} &
+  \LeanStatusText{#2} & #3\\\addlinespace[5pt]}
+\newcommand{\LeanDisplayRow}[2]{%
+  \LeanTarget{#1}\hyperref[#1]{Display}~\eqref{#1} &
+  \LeanStatusText{#1} & #2\\\addlinespace[5pt]}
+\newcommand{\LeanHeader}[1]{%
+  \toprule
+  \makebox[.173\linewidth][l]{\textbf{Result}} &
+  \makebox[.131\linewidth][l]{\textbf{Status}} &
+  \textbf{Scope of the formal proof#1}\\
+  \midrule}
+\newenvironment{LeanTable}{%
+  \begingroup\small\setlength{\tabcolsep}{4pt}%
+  \setlength{\LTpre}{7pt}\setlength{\LTpost}{3pt}%
+  \begin{longtable}{@{}ll>{\raggedright\arraybackslash}%
+    p{\dimexpr.696\linewidth-4\tabcolsep\relax}@{}}
+  \LeanHeader{}
+  \endfirsthead
+  \LeanHeader{ (continued)}
+  \endhead
+  \bottomrule
+  \endfoot
+}{\end{longtable}\endgroup}
+
+\begin{document}
+\pagenumbering{roman}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,shift={(current page.south west)},
+                    x=1mm,y=1mm,inner sep=0pt,outer sep=0pt]
+  \fill[Ivory] (0,0) rectangle (210,297);
+  \node[anchor=west,font=\sffamily,text=Teal] at (20,274)
+    {{\fontsize{17.5}{20}\selectfont\bfseries Lean 4 formalization}\enspace
+     {\fontsize{11.5}{14}\selectfont of \href{\doiSPA}{doi:10.1016/j.spa.2024.104479}}\enspace
+     {\fontsize{15}{18}\selectfont\bfseries + Notes}};
+  \node[anchor=east,align=right,font=\sffamily\small,text=Stone] at (190,274)
+    {\textls[120]{\bfseries PLC}\\[1.5pt]Past light-cone property};
+  \node[anchor=north west,text=Ink,align=left,font=\fontsize{29}{35}\selectfont] at (20,256)
+    {Existence and uniqueness\\of the stochastic wave equation\\
+    in $d=1$ and $2$ driven by a L\'evy basis};
+  \node[anchor=west,font=\sffamily\large,text=Stone] at (20,211)
+    {Created by \textcolor{Ink}{\bfseries Juan Jimenez} with AI assistance};
+  % Orthographic drawing. Time increases upwards. All slice radii are linear in t-s.
+  \begin{scope}[shift={(103,79)}]
+    \begin{scope}
+      \clip (0,0) ellipse[x radius=84mm,y radius=22.57mm];
+      \foreach \j in {-9,...,9}{
+        \draw[Stone!14,line width=.27pt]
+          (-84,{-22.57+4.3*\j})--(84,{22.57+4.3*\j});
+        \draw[Stone!14,line width=.27pt]
+          (-84,{22.57+4.3*\j})--(84,{-22.57+4.3*\j});
+      }
+    \end{scope}
+    % The apparent sides are tangent to each projected circle.
+    \pgfmathsetmacro{\ang}{asin(18/104)}
+    \pgfmathsetmacro{\xtan}{67*cos(\ang)}
+    \pgfmathsetmacro{\ytan}{18*sin(\ang)}
+    \fill[Sea!8!Ivory] (0,0) ellipse [x radius=67mm,y radius=18mm];
+    \draw[Teal!58,dash pattern=on 2pt off 2pt]
+      (\xtan,\ytan) arc[start angle=\ang,end angle={180-\ang},x radius=67mm,y radius=18mm];
+    \path[fill=Mist,fill opacity=.64] (-\xtan,\ytan)--(0,104)--(\xtan,\ytan)
+       arc[start angle=\ang,end angle={-180-\ang},x radius=67mm,y radius=18mm]--cycle;
+    \foreach \u in {.125,.25,.375,.5,.625,.75,.875}{
+      \pgfmathsetmacro{\h}{104*(1-\u)+\ytan*\u}
+      \draw[Teal!37,line width=.35pt,dash pattern=on 1.3pt off 1.6pt]
+        ({\xtan*\u},\h) arc[start angle=\ang,end angle={180-\ang},x radius={67*\u mm},y radius={18*\u mm}];
+      \draw[Sea!55,line width=.4pt]
+        ({-\xtan*\u},\h) arc[start angle={180-\ang},end angle={360+\ang},x radius={67*\u mm},y radius={18*\u mm}];
+    }
+    \foreach \a in {180,195,...,360}
+      \draw[Sea!34,line width=.3pt] (0,104)--({67*cos(\a)},{18*sin(\a)});
+    \draw[Teal,line width=.85pt] (-\xtan,\ytan)--(0,104)--(\xtan,\ytan);
+    \draw[Ink!72,line width=.5pt,dashed] (0,0)--(0,104);
+    \draw[Ink!72,-{Stealth[length=2.1mm]},line width=.6pt] (0,104)--(0,119);
+    \draw[Teal,line width=1.05pt] (-\xtan,\ytan) arc[start angle={180-\ang},end angle={360+\ang},x radius=67mm,y radius=18mm];
+    \fill[Sea!20!Ivory,opacity=.94] (0,52) ellipse[x radius=33.5mm,y radius=9mm];
+    \draw[Teal,line width=.9pt] (0,52) ellipse[x radius=33.5mm,y radius=9mm];
+    \draw[Teal,line width=.75pt,{Stealth[length=1.7mm]}-{Stealth[length=1.7mm]}] (0,52)--(33.5,52);
+    \node[above=1.8mm,font=\small,text=Teal] at (17,52) {$t-s$};
+    \fill[Teal] (0,52) circle[radius=.68mm];
+    \draw[Stone!70,line width=.5pt] (-33.5,52)--(-52,52);
+    \node[anchor=east,text=Ink,font=\small] at (-55,52) {time $s$};
+    % A finite illustration of the atoms (s_i,y_i,z_i) with |z_i| > epsilon.
+    % u = (t-s_i)/t and (a,b) is in the open unit disk. Each projected
+    % position therefore belongs to the corresponding slice of the cone.
+    \foreach \u/\a/\b/\r/\tone in {
+       0.135/-0.41/-0.14/1.05/SeaDot,
+       0.214/0.47/0.31/1.35/GoldDot,
+       0.27/-0.57/-0.42/1.15/GoldDot,
+       0.3/0.11/0.42/1.05/SeaDot,
+       0.348/0.68/-0.21/1.25/SeaDot,
+       0.41/-0.76/0.22/1.6/SeaDot,
+       0.407/0.22/0.49/1.15/GoldDot,
+       0.55/0.78/-0.49/1.4/GoldDot,
+       0.58/-0.68/-0.44/1.35/SeaDot,
+       0.62/0.24/-0.37/1.05/SeaDot,
+       0.68/-0.21/-0.14/1.7/GoldDot,
+       0.703/0.72/0.25/1.5/SeaDot,
+       0.76/-0.8/0.46/1.21/GoldDot,
+       0.815/-0.53/-0.335/1.35/SeaDot,
+       0.83/0.072/0.161/1.3/SeaDot,
+       0.85/0.87/-0.2/1.1/GoldDot,
+       0.86/0.38/0.38/1.1/GoldDot,
+       0.96/-0.3/-0.5/1.5/SeaDot,
+       0.973/0.51/-0.49/1.8/SeaDot,
+       0.935/-0.78/-0.07/1.32/GoldDot,
+       0.977/0.086/-0.74/1.24/GoldDot}{
+      \coordinate (particle) at ({67*\u*\a},{104*(1-\u)+18*\u*\b});
+      \fill[\tone,opacity=.14] (particle) circle[radius={\r*1.7mm}];
+      \filldraw[fill=\tone,draw=white,line width=.74pt] (particle) circle[radius={\r mm}];
+    }
+    \node[anchor=west,text=Ink,font=\sffamily\bfseries\normalsize] at (51,87)
+       {Atoms of $J$};
+    \foreach \h/\tone/\sgn in {79/SeaDot/{z_i>\varepsilon},72/GoldDot/{z_i<-\varepsilon}}{
+      \fill[\tone,opacity=.14] (52.4,\h) circle[radius=2.1mm];
+      \filldraw[fill=\tone,draw=white,line width=.74pt] (52.4,\h) circle[radius=1.38mm];
+      \node[anchor=west,text=Ink,font=\normalsize] at (57.3,\h) {$\sgn$};
+    }
+    \fill[Copper] (-12,51) circle[radius=1.06mm];
+    \node[anchor=north east,text=Ink,font=\small] at (-14,51) {$(s,y)$};
+    \node[anchor=west,text=Ink,font=\normalsize] at (4,105) {$(t,x)$};
+    \fill[Copper] (0,104) circle[radius=1.32mm];
+    \fill[Ink] (0,0) circle[radius=.64mm];
+    \node[anchor=west,text=Ink,font=\small,fill=Sea!11!Ivory,inner sep=1.8pt] at (1,0) {$x$};
+    \node[anchor=west,text=Ink,font=\small,fill=Ivory,inner sep=1.9pt] at (69,0) {$s=0$};
+  \end{scope}
+  \node[anchor=west,text=Teal,font=\sffamily\bfseries\large] at (20,35) {The past light cone};
+  \node[anchor=west,text=Ink,font=\large] at (20,24) {$0\le s\le t,\qquad |y-x|\le t-s$};
+  \node[anchor=east,text=Stone,align=right,font=\sffamily\small] at (155,29)
+     {J.~J. Jim\'enez\enspace$\cdot$\enspace Section 3\\[2pt]Stochastic Processes and their Applications\\[2pt]Vol.~178 (2024), 104479};
+  \fill[white] (159,13) rectangle (191,45);
+  \node at (175,29) {\color{black}\qrcode[height=24mm,level=M]{https://doi.org/10.1016/j.spa.2024.104479}};
+\end{tikzpicture}
+\null
+\end{titlepage}
+\pagenumbering{arabic}
+
+% ----------------------------------------------------------------------
+% The statements at the front use the numbering of SPA, Section 3.
+\begingroup
+\renewcommand{\theequation}{\Alph{equation}}
+\markright{Introduction and main results}
+\pdfbookmark[1]{Introduction and main results}{introduction}
+\section*{Introduction and main results}
+\noindent
+We prove existence and uniqueness in the class \eqref{eq:stopped}
+without assuming any positive moment of the large jumps. We keep
+the theorem numbers of \spa{Section~3}. For $T>0$ and
+$d\in\{1,2\}$, the equation is
+\begin{equation}\label{eq:wave}
+ \begin{cases}
+  \partial_t^2 u(t,x)=\Delta u(t,x)+\sigma(u(t,x))\dot\Lambda(t,x),
+       &0<t\le T,\quad x\in\R^d,\\
+  u(0,x)=u_0(x),\qquad \partial_tu(0,x)=v_0(x),&x\in\R^d .
+ \end{cases}
+\end{equation}
+Here $\sigma$ is globally Lipschitz and $\Lambda$ is the pure-jump
+L\'evy basis \eqref{eq:basis} with drift $b$, L\'evy measure $\nu$
+and Poisson measure $J$. The initial data are deterministic.
+For $d=1$, $u_0$ is continuous and $v_0$ is locally bounded and measurable.
+For $d=2$, $u_0\in C^1$ and $v_0\in L^{q_0}_{\rm loc}$ for some
+$2<q_0\le\infty$. We use the mild formulation \eqref{eq:mild}.
+
+\topic{The stopping times.}
+Fix a bounded domain $D\subset\R^d$. A jump that can affect $D$ by
+time $T$ must occur in $\K^D(0)=\{y:\dist(y,D)\le T\}$.
+For each integer $N\ge1$, stop at the first jump in this region
+with $|z|>N$.
+\begin{equation}\label{eq:tau}%
+ \LeanMarkDisplay{eq:tau}{Covered}%
+ \tau_N(D)=\inf\{s\in[0,T]:J([0,s]\times\K^D(0)\times\{|z|>N\})>0\},
+ \quad \inf\varnothing=\infty .
+\end{equation}
+The cylinder $[0,T]\times\K^D(0)$ contains only finitely many jumps with
+$|z|>1$ almost surely. Hence $\tau_N(D)\uparrow\infty$ almost surely.
+The times in \eqref{eq:tau} can coincide.
+
+\pdfbookmark[2]{Theorem 3.1. Existence and uniqueness}{statementplc}
+\LeanMark{thm:plc}{Covered}
+\begin{principal}[Existence and uniqueness]\label{thm:plc}
+With the data above and the conditions below for each dimension,
+\eqref{eq:wave} has a unique predictable mild solution $u$ up to
+modification in the class
+\begin{equation}\label{eq:stopped}
+ \sup_{0\le t\le T,\,x\in\overline D}
+   \E\!\left[\ind_{\{t\le\tau_N(D)\}}|u(t,x)|^p\right]<\infty
+   \qquad\text{for every }D\text{ and }N\ge1 .
+\end{equation}
+\noindent\textbf{In dimension one,} any L\'evy measure is allowed.
+The bound \eqref{eq:stopped} holds for every finite $p\ge2$.
+
+\smallskip\noindent\textbf{In dimension two,} assume that for some $0<p<2$,
+\begin{equation}\label{eq:introcond}
+ \int_{0<|z|\le1}|z|^p\,\vnu<\infty,\qquad
+ b=\int_{0<|z|\le1}z\,\vnu\quad\text{if }p<1 .
+\end{equation}
+Use this exponent $p$ in \eqref{eq:stopped}.
+\end{principal}
+
+\LeanMark{rem:restriction}{Covered}
+\begin{property}[Past light-cone property]\label{rem:restriction}
+At each fixed $(t,x)\in[0,T]\times\overline D$, keeping only the noise
+at $(s,y)$ with $\dist(y,D)\le T-s$ gives the same solution almost surely,
+as in \eqref{eq:restricted}.
+\end{property}
+
+\pdfbookmark[2]{Theorem 3.3. Other stopping times}{statementcomparison}
+\LeanMark{thm:comparison}{Covered}
+\begin{principal}[Uniqueness with other stopping times]\label{thm:comparison}
+Let $u$ be as in Theorem~\ref{thm:plc}. Let $v$ solve \eqref{eq:mild}
+with the same initial data, coefficient and noise. Suppose that for the
+same $p$ and some nondecreasing stopping times $\eta_j\uparrow\infty$
+almost surely,
+\begin{equation}\label{eq:other}
+ \sup_{0\le t\le T,\,|x|\le R}
+ \E\!\left[\ind_{\{t\le\eta_j\}}|v(t,x)|^p\right]<\infty
+ \qquad(j\ge1,\ R>0).
+\end{equation}
+Then $\PP(u(t,x)=v(t,x))=1$ for every fixed $(t,x)\in[0,T]\times\R^d$.
+\end{principal}
+\par\smallskip
+\noindent{\small\textbf{Formal verification.} Lean~4 proves both theorems.
+The margin links lead to the precise scope of each proof in
+Appendix~\ref{sec:formal}.}
+\par\smallskip
+\noindent{\sffamily\small\color{Stone}%
+ \hyperref[sec:main]{Proof of Theorem~\ref*{thm:plc}, p.~\pageref*{sec:main}}\hfill
+ \hyperref[sec:compareproof]{Proof of Theorem~\ref*{thm:comparison}, p.~\pageref*{sec:compareproof}}\hfill
+ \hyperref[app:stop]{Stopping, p.~\pageref*{app:stop}}\hfill
+ \hyperref[sec:formal]{Lean proofs, p.~\pageref*{sec:formal}}}
+\endgroup
+\clearpage
+\section{The equation and the assumptions}\label{sec:model}
+Fix $T>0$ and $d=1$ or $2$. How much of the noise do we need to find
+$u(t,x)$? At time $s<t$ only the noise within distance $t-s$ of $x$
+can contribute. Even if we follow the equation backwards many times,
+we stay inside the same cone. This is the idea of \spa{Section~3}.
+
+Balan proved existence and uniqueness for the wave equation with
+a fixed cutoff in \cite[Theorem~2.8]{Balan}. In
+\cite[Remark~2.9]{Balan} she explains the difficulty with counting
+large jumps over all of space. In \spa{Section~3}, the count is
+restricted to the bounded region in \eqref{eq:tau}.
+
+\topic{The coefficient.}
+In \eqref{eq:wave} the function $\sigma\colon\R\to\R$ is globally Lipschitz.
+For some $L\ge0$ and all $v,v'\in\R$,
+\begin{equation}\label{eq:lip}
+ |\sigma(v)-\sigma(v')|\le L|v-v'|,\qquad
+ |\sigma(v)|\le|\sigma(0)|+L|v|.
+\end{equation}
+We interpret both initial conditions in \eqref{eq:wave} through the
+free wave \eqref{eq:free}. In particular, $v_0$ need not be a pointwise
+time derivative at zero. For example, take $d=1$, $\sigma=0$,
+$u_0(x)=|x|$ and $v_0=0$. Then \eqref{eq:dalembert} gives $w(t,0)=t$,
+whose right derivative at zero is one.
+
+\topic{The noise.}
+Write $\Rz=\R\setminus\{0\}$. Let $b\in\R$ and let $\nu$ be a measure
+on $\Rz$ satisfying the L\'evy measure condition
+\begin{equation}\label{eq:levy}
+ \int_{0<|z|\le1} z^2\,\vnu <\infty,\qquad \nu(|z|>1)<\infty .
+\end{equation}
+On a filtered space $(\Omega,\F,(\F_s)_{s\ge0},\PP)$ satisfying the usual
+conditions, let $J$ be an adapted Poisson random measure with intensity
+$m(\mathrm ds,\mathrm dy,\mathrm dz)=\mathrm ds\,\mathrm dy\,\vnu$.
+Counts on disjoint sets after $s$ are jointly independent of $\F_s$.
+Write $\Jt=J-m$. For a bounded Borel set $B\subset\R_+\times\R^d$ set
+\begin{equation}\label{eq:basis}
+ \Lambda(B)=b|B|+
+  \int_{B\times\{0<|z|\le1\}}z\dd\Jt+
+  \int_{B\times\{|z|>1\}}z\dd J .
+\end{equation}
+Here $|B|$ is Lebesgue measure. The middle term in \eqref{eq:basis}
+exists in $L^2$ by \eqref{eq:levy}. The last term is a sum of finitely
+many jumps almost surely. Their sizes need not have any finite positive moment.
+
+\topic{The exponent.}
+For the proof of Theorem~\ref{thm:plc}, we write the choice of $p$
+in \eqref{eq:stopped} and \eqref{eq:introcond} as follows.
+\begin{equation}\label{eq:p}
+ \begin{array}{ll}
+ d=1:& \text{take any finite }p\ge2,\\[2pt]
+ d=2:& \text{assume that for some }0<p<2,\qquad
+                  \displaystyle\int_{0<|z|\le1}|z|^p\,\vnu<\infty .
+ \end{array}
+\end{equation}
+If $p<1$, assume in addition that
+\begin{equation}\label{eq:drift}
+ b=\int_{0<|z|\le1}z\,\vnu .
+\end{equation}
+In dimension one, $|z|^p\le z^2$ on $|z|\le1$, so \eqref{eq:levy}
+suffices. For $p<1$, $|z|\le|z|^p$ on the same set. Thus
+\eqref{eq:drift} is well defined and cancels the compensation in
+\eqref{eq:basis}. The role of $p<2$ in dimension two
+will follow from \eqref{eq:power}.
+
+\topic{Reading the moment condition.}
+The indicator in \eqref{eq:stopped} is inside the expectation.
+At each fixed $(t,x)$ we take the ordinary $p$-moment of the variable
+$\ind_{\{t\le\tau_N(D)\}}u(t,x)$. Its bound may depend on $N$ and $D$.
+The construction below uses equality on increasing events. It does
+not require a bound uniform in $N$, nor does it take the expectation
+of a supremum over $(t,x)$.
+
+\stage{The free wave and the mild solution}{freewave}
+\topic{Initial data.}
+As in \spa{Assumption~1}, the functions $u_0,v_0$ are deterministic.
+\begin{itemize}
+\item In dimension one, $u_0$ is continuous and $v_0$ is measurable
+and locally bounded.
+\item In dimension two, $u_0\in C^1(\R^2)$ and
+$v_0\in L^{q_0}_{\rm loc}(\R^2)$ for some $2<q_0\le\infty$.
+\end{itemize}
+For $r\le0$ or $|y|\ge r$, set $G_r(y)=0$. Inside the cone, the wave
+kernel is
+\begin{equation}\label{eq:kernel}
+ G_r(y)=
+ \begin{cases}
+  \displaystyle\frac12,&d=1,\\[5pt]
+  \displaystyle\frac{1}{2\pi\sqrt{r^2-|y|^2}},&d=2,
+ \end{cases}
+ \qquad r>0,\quad |y|<r .
+\end{equation}
+We write $G_{t,x}(s,y)=G_{t-s}(x-y)$. The free wave has the same
+initial data as \eqref{eq:wave}. Put $w(0,x)=u_0(x)$ and, for $t>0$,
+\begin{equation}\label{eq:free}
+ w(t,x)=(G_t*v_0)(x)+\partial_t(G_t*u_0)(x).
+\end{equation}
+
+\topic{Why local bounds suffice.}
+For $d=1$, inserting \eqref{eq:kernel} into \eqref{eq:free} gives
+\begin{equation}\label{eq:dalembert}
+ w(t,x)=\tfrac12\big[u_0(x+t)+u_0(x-t)\big]
+         +\tfrac12\int_{x-t}^{x+t}v_0(y)\dd y .
+\end{equation}
+For $d=2$, set $y=x+t\xi$ and differentiate under the integral to get
+\begin{equation}\label{eq:derivative}
+ \partial_t(G_t*u_0)(x)=
+ \int_{|\xi|<1}
+ \big[u_0(x+t\xi)+t\,\xi\cdot\nabla u_0(x+t\xi)\big]G_1(\xi)\dd\xi .
+\end{equation}
+If $|x|\le R$ and $t\le T$, only values on $\overline B_{R+T}(0)$
+enter \eqref{eq:dalembert} and \eqref{eq:derivative}. On this ball
+$u_0$ is bounded, as is $\nabla u_0$ for $d=2$. Since $G_1$ is
+integrable, this also justifies differentiation in \eqref{eq:derivative}.
+For the velocity term in dimension two let $1/q_0+1/q_0'=1$. By
+H\"older's inequality and \eqref{eq:power},
+\begin{equation}\label{eq:velocity}
+ |(G_t*v_0)(x)|\le C_{q_0}\,t^{1-2/q_0}
+               \|v_0\|_{L^{q_0}(B_{R+T}(0))}.
+\end{equation}
+Choose a Borel version of $v_0$. By \eqref{eq:free}--\eqref{eq:velocity},
+$w$ is Borel and
+\begin{equation}\label{eq:freebound}%
+ \LeanMarkDisplay{eq:freebound}{Covered}%
+ W_R:=\sup_{0\le t\le T,\,|x|\le R}|w(t,x)|<\infty\qquad(R>0).
+\end{equation}
+
+\topic{Mild solutions.}
+A predictable field is measurable for $\cP\otimes\B(\R^d)$, where
+$\cP$ is the predictable $\sigma$-field on $\Omega\times\R_+$. A
+real-valued predictable field $u$ solves \eqref{eq:wave} if at each fixed
+$(t,x)$ the following integral exists in the sense of
+Appendix~\ref{app:stop} and
+\begin{equation}\label{eq:mild}%
+ \LeanMarkDisplay{eq:mild}{Covered}%
+ u(t,x)=w(t,x)+\int_0^t\int_{\R^d}
+ G_{t,x}(s,y)\sigma(u(s,y))\,\Lambda(\dd s,\dd y)\as
+\end{equation}
+In the class \eqref{eq:stopped}, uniqueness means that two solutions
+with the same data, coefficient and noise satisfy
+$\PP(u(t,x)=v(t,x))=1$ at each fixed point. The exceptional set may
+depend on $(t,x)$.
+
+\topic{Using a modification inside an integral.}
+If two predictable fields agree almost surely at each fixed point,
+Tonelli's theorem gives equality almost everywhere for
+$\PP\otimes\mathrm ds\otimes\mathrm dy$. Any bounded simple predictable
+test supported on the set of disagreement has zero integral by
+\eqref{eq:basis}, \eqref{eq:comp} and \eqref{eq:iso}. Thus the difference
+has Daniell mean zero by \eqref{eq:dan}. Either field may replace the
+other whenever one integral exists.
+
+% ----------------------------------------------------------------------
+\clearpage
+\section{The geometry of the past light cone}\label{sec:cone}
+Fix an observation point $(t,x)$. At an earlier time $s$, a disturbance
+at $y$ has at most $t-s$ units of time to travel to $x$. The speed in
+\eqref{eq:wave} is one. By \eqref{eq:kernel}, the integrand in
+\eqref{eq:mild} vanishes outside the past light cone
+\begin{equation}\label{eq:cone}
+ \C_{t,x}=\{(s,y):0\le s\le t,\ |y-x|\le t-s\}.
+\end{equation}
+We use the closed cone in \eqref{eq:cone}. On the wave front
+$|y-x|=t-s$, we set the kernel to zero as in \eqref{eq:kernel}.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+ \begin{scope}[shift={(0,0)}]
+  \node[plctag] at (0,2.05) {One space dimension};
+  \draw[plcaxis] (-3.02,0)--(3.08,0) node[right] {$y$};
+  \draw[line width=5pt,Sea!28] (-2.05,0)--(2.05,0);
+  \draw[plcedge] (-2.05,0)--(2.05,0);
+  \foreach \i in {-2.05,2.05} \node[plcpoint] at (\i,0) {};
+  \fill[Ink] (0,0) circle[radius=1.4pt] node[below=4pt] {$x$};
+  \node[plcdot,label={[text=Copper]above:$y$}] at (-.97,0) {};
+  \draw[plcguide] (0,.1)--(0,.81);
+  \draw[plcguide] (2.05,.1)--(2.05,.81);
+  \draw[plcrad] (0,.66)--(2.05,.66) node[midway,above=1pt] {$t-s$};
+  \node[below=5pt] at (-2.05,0) {$x-(t-s)$};
+  \node[below=5pt] at (2.05,0) {$x+(t-s)$};
+  \node[text=Stone] at (0,-1.12) {An interval of length $2(t-s)$};
+ \end{scope}
+ \begin{scope}[shift={(7.5,0)}]
+  \node[plctag] at (0,2.05) {Two space dimensions};
+  \filldraw[plcedge,fill=Faint] (0,0) circle (1.47);
+  \draw[plcrad] (.03,0)--(1.47,0) node[midway,below=2pt] {$t-s$};
+  \fill[Ink] (0,0) circle (1.4pt) node[below left=1pt] {$x$};
+  \draw[Stone!75,dashed] (0,0)--(-.64,.69);
+  \node[plcdot,label={[text=Copper]left:$y$}] at (-.64,.69) {};
+  \node[anchor=west,text=Stone,align=left] at (1.74,.06) {A disk of\\radius $t-s$};
+ \end{scope}
+\end{tikzpicture}
+\figtext{fig:slices}{A horizontal slice of \eqref{eq:cone} at time $s<t$.
+The marked point $y$ can affect the value at $x$ by time $t$.
+As $s$ approaches $t$, the slice shrinks to $x$.}
+\end{center}
+
+\topic{From one point to a domain.}
+Let $D\subset\R^d$ be a bounded domain. We want the solution at every
+$x\in\overline D$ up to time $T$. For $0\le s\le T$ put
+\begin{equation}\label{eq:Q}
+ \K^D(s)=\{y:\dist(y,D)\le T-s\},\qquad
+ Q_T(D)=\{(s,y):0\le s\le T,\ y\in\K^D(s)\}.
+\end{equation}
+Write $Q=Q_T(D)$ when $D$ is fixed. By Figure~\ref{fig:slices}, we
+can put a ball of radius $T-s$ around every point of $\overline D$.
+The union of the closed balls is exactly $\K^D(s)$. Indeed, the compact
+set $\overline D$ contains a point nearest to $y$. It follows that
+\begin{equation}\label{eq:union}
+ Q=\bigcup_{x\in\overline D}\C_{T,x},\qquad
+ [0,T]\times\overline D\subset Q\subset [0,T]\times\K^D(0).
+\end{equation}
+In \eqref{eq:union}, $[0,T]\times\overline D$ is where we want to
+know the solution. The larger cylinder $[0,T]\times\K^D(0)$ is
+where we count the jumps in \eqref{eq:tau}.
+
+\topic{Why the construction stays in $Q$.}
+If $(t,x)\in Q$ and $(s,y)\in\C_{t,x}$, then
+\begin{equation}\label{eq:nesting}%
+ \LeanMarkDisplay{eq:nesting}{Covered}%
+ \dist(y,D)\le |y-x|+\dist(x,D)\le (t-s)+(T-t)=T-s .
+\end{equation}
+By \eqref{eq:Q}, this means $(s,y)\in Q$. Thus the equation on $Q$
+only uses values of the unknown field on $Q$. The smaller cylinder
+$[0,T]\times\overline D$ need not have this property.
+
+\topic{Example.}
+If $D=B_R(0)$ then $\dist(y,D)=(|y|-R)_+$. Substitution in
+\eqref{eq:Q} gives
+\begin{equation}\label{eq:ball}
+ \K^D(s)=\overline B_{R+T-s}(0),\qquad
+ Q=\{(s,y):0\le s\le T,\ |y|+s\le R+T\}.
+\end{equation}
+For $R=1$ and $T=4$, the radii at times $0$, $2$ and $4$ are $5$,
+$3$ and $1$. Figure~\ref{fig:jumps} uses these values in dimension one.
+Rotating the sloping sides about the line $y=0$ gives the
+corresponding picture for a disk in dimension two.
+
+\stage{Following the points in the iteration}{chain}
+In \eqref{eq:mild}, the value at $(t,x)$ uses $u(s_1,y_1)$. To compute
+that value we need $u(s_2,y_2)$, and so on. Write $(s_0,y_0)=(t,x)$.
+A product of $n$ successive kernels can be nonzero only when
+\begin{equation}\label{eq:chain}
+ 0<s_n<\cdots<s_1<t,\qquad
+ |y_j-y_{j-1}|<s_{j-1}-s_j \quad (1\le j\le n).
+\end{equation}
+We integrate over positive times. The triangle inequality makes
+the successive distances in \eqref{eq:chain} add up to at most the
+elapsed time. For every $1\le k\le n$,
+\begin{equation}\label{eq:telescope}
+ |y_k-x|\le \sum_{j=1}^k|y_j-y_{j-1}|
+      \le\sum_{j=1}^k(s_{j-1}-s_j)=t-s_k .
+\end{equation}
+
+\begin{center}
+\begin{tikzpicture}[x=1.2cm,y=1.24cm,font=\small]
+  \fill[Faint] (-5,0)--(-1.2,3.8)--(1.2,3.8)--(5,0)--cycle;
+  \draw[plcedge] (-5,0)--(-1.2,3.8)--(1.2,3.8)--(5,0);
+  \filldraw[fill=Mist,draw=Teal!72,line width=.75pt] (-3.4,0)--(0,3.4)--(3.4,0)--cycle;
+  \filldraw[fill=Sand,draw=Copper!80,line width=.8pt] (-3.1,0)--(-.65,2.45)--(1.8,0)--cycle;
+  \draw[plcguide] (-1.2,0)--(-1.2,3.8) (1.2,0)--(1.2,3.8);
+  \draw[plcaxis] (-5.6,0)--(5.54,0) node[right] {$y$};
+  \draw[plcaxis] (-5.34,-.12)--(-5.34,4.14) node[above] {$s$};
+  \draw[Teal,line width=1.5pt] (-1.2,3.8)--(1.2,3.8) node[midway,above=2pt] {$\overline D$};
+  \foreach \u/\v in {3.8/T,3.4/t,2.45/s_1,1.45/s_2,.52/s_3}
+    \draw[Ink!80] (-5.42,\u)--(-5.27,\u) node[left=5pt] {$\v$};
+  \foreach \xx/\yy in {0/3.4,-.65/2.45,-1.42/1.45,-.94/.52}
+      \draw[Stone!45,densely dotted] (-5.25,\yy)--(\xx,\yy);
+  \draw[Copper,line width=1.12pt,-{Stealth[length=2mm]}] (0,3.4)--(-.65,2.45)--(-1.42,1.45)--(-.94,.52);
+  \node[plcdot] at (0,3.4) {};
+  \node[anchor=west,fill=Faint,inner sep=1.2pt] at (.16,3.46) {$(t,x)$};
+  \node[plcdot] at (-.65,2.45) {};
+  \node[right=4pt,fill=Mist,inner sep=1.1pt] at (-.65,2.45) {$(s_1,y_1)$};
+  \node[plcdot] at (-1.42,1.45) {};
+  \node[right=4pt,fill=Sand,inner sep=1.1pt] at (-1.42,1.45) {$(s_2,y_2)$};
+  \node[plcdot] at (-.94,.52) {};
+  \node[right=4pt,fill=Sand,inner sep=1.1pt] at (-.94,.52) {$(s_3,y_3)$};
+  \node[text=Teal] at (2.29,1.7) {$Q$};
+  \node[text=Teal] at (1.88,.85) {$\C_{t,x}$};
+  \draw[plcrad] (-5,-.23)--(5,-.23) node[midway,below=1pt] {$\K^D(0)$};
+\end{tikzpicture}
+\figtext{fig:chain}{The light region is $Q$. The green triangle is
+$\C_{t,x}$, and the smaller triangle is the cone of $(s_1,y_1)$.
+The dashed vertical lines bound $D$. The point $y_2$ is outside $D$
+but still lies in $\K^D(s_2)$.}
+\end{center}
+
+By \eqref{eq:telescope} every point of the chain belongs to
+$\C_{t,x}$. If $(t,x)\in Q$, then \eqref{eq:nesting} places the
+whole chain in $Q$. Figure~\ref{fig:chain} also explains why simply
+cutting off the noise outside $D$ can change the solution on $D$.
+
+\topic{The order of the times.}
+When the spatial variables have been integrated out, the times
+in \eqref{eq:chain} still have to be ordered. Their region has volume
+\begin{equation}\label{eq:simplex}
+ \int_0^t\int_0^{s_1}\cdots\int_0^{s_{n-1}}
+       \dd s_n\cdots\dd s_2\dd s_1 =\frac{t^n}{n!}.
+\end{equation}
+Indeed the $n!$ possible orders divide the cube $(0,t)^n$ into
+regions of equal volume, up to the diagonals.
+\begin{center}
+\begin{minipage}[c]{.28\linewidth}\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+ \fill[Mist] (0,0)--(2.75,0)--(2.75,2.75)--cycle;
+ \draw[plcguide] (0,2.75)--(2.75,2.75)--(2.75,0);
+ \draw[plcedge] (0,0)--(2.75,2.75);
+ \draw[plcaxis] (-.09,0)--(3.18,0) node[right] {$s_1$};
+ \draw[plcaxis] (0,-.09)--(0,3.12) node[above] {$s_2$};
+ \node[left] at (0,2.75) {$t$};
+ \node[below] at (2.75,0) {$t$};
+ \node[below left] at (0,0) {$0$};
+ \node[text=Teal] at (1.83,.72) {$t^2/2$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.68\linewidth}
+\figtext{fig:simplex}{The first two integrations. For a given $s_1$,
+the second time $s_2$ can run only from $0$ to $s_1$.
+The shaded triangle occupies half of the square.}
+
+\medskip
+The factor $1/n!$ in \eqref{eq:simplex} gives the bound
+\eqref{eq:factorial} and the summability in \eqref{eq:summable}.
+It also forces the difference of two solutions to vanish in
+\eqref{eq:zero}.
+\end{minipage}
+\end{center}
+
+\stage{Where to count the large jumps}{jumpgeometry}
+For an integer $N\ge1$, delete the jumps of size $|z|>N$ from
+\eqref{eq:basis}. The remaining noise is
+\begin{equation}\label{eq:cutoff}
+ \LN(B)=b|B|+\int_{B\times\{0<|z|\le1\}}z\dd\Jt+
+                  \int_{B\times\{1<|z|\le N\}}z\dd J .
+\end{equation}
+The cutoff in \eqref{eq:cutoff} is constant in space. To see the
+difficulty pointed out in \cite[Remark~2.9]{Balan}, suppose that
+$\nu(|z|>N)>0$. For any $t>0$ the probability of no deleted jump in
+$[0,t]\times B_R(0)$ is
+$\exp\{-t|B_R(0)|\nu(|z|>N)\}$. It tends to zero as $R\to\infty$.
+Taking rational $t>0$ shows that on the whole space the infimum of
+the jump times is zero almost surely. If $\nu(|z|>N)=0$, there are
+no deleted jumps.
+
+By \eqref{eq:union} it suffices to watch the bounded cylinder
+$P_D=[0,T]\times\K^D(0)$. The time in \eqref{eq:tau} is a stopping time because the count through $s$ is
+$\F_s$-measurable. For $0\le t\le T$ the Poisson law gives
+\begin{equation}\label{eq:law}%
+ \LeanMarkDisplay{eq:law}{Covered}%
+ \PP(\tau_N(D)>t)=\exp\{-t|\K^D(0)|\,\nu(|z|>N)\}.
+\end{equation}
+In particular, $\tau_N(D)>0$ almost surely and
+$\PP(\tau_N(D)=t)=0$ at every fixed finite $t$.
+
+\begin{center}
+\begin{tikzpicture}[x=1.07cm,y=1.31cm,font=\small]
+ \fill[Ivory] (-5,0) rectangle (5,4);
+ \fill[Mist] (-5,0)--(-1,4)--(1,4)--(5,0)--cycle;
+ \draw[plcguide] (-5,0)--(-5,4)--(5,4)--(5,0);
+ \draw[plcedge] (-5,0)--(-1,4)--(1,4)--(5,0);
+ \draw[plcaxis] (-6.6,0)--(6.42,0) node[right] {$y$};
+ \draw[plcaxis] (-6.35,-.09)--(-6.35,4.42) node[above] {$s$};
+ \foreach \h/\v in {1/1,2.5/{5/2},4/4}{
+   \draw[Stone!60,densely dotted] (-6.32,\h)--(5,\h);
+   \node[left] at (-6.35,\h) {$\v$};
+ }
+ \foreach \x in {-5,-1,0,1,5}{
+   \draw[Ink!70] (\x,0)--(\x,-.12) node[below] {$\x$};
+ }
+ \draw[Teal,line width=1.6pt] (-1,4)--(1,4) node[midway,above=2pt] {$\overline D$};
+ \node[plcdot] at (4.5,1) {};
+ \draw[Copper!80] (4.6,1.08)--(5.32,1.62);
+ \node[anchor=west,text=Copper,inner sep=1pt] at (5.31,1.69) {$z=3$};
+ \node[plcdot] at (.4,2.5) {};
+ \node[above=3pt,text=Copper] at (.4,2.5) {$z=-6$};
+ \node[circle,draw=Stone,fill=white,inner sep=1.65pt,line width=.8pt] at (-5.62,.5) {};
+ \node[above=2pt,text=Stone,fill=white,inner sep=1.2pt] at (-5.62,.53) {$z=8$};
+ \node[text=Teal,font=\large] at (-1.54,1.54) {$Q$};
+ \node[text=Stone] at (-3.94,3.42) {$P_D$};
+\end{tikzpicture}
+\figtext{fig:jumps}{One realization with $D=(-1,1)$ and $T=4$.
+The point with mark $z=8$ lies outside the cylinder. The point with
+$z=3$ lies in the cylinder but outside the cone. It counts in
+\eqref{eq:tau} even though it cannot affect the solution on $D$.
+The point with $z=-6$ belongs to $Q$.}
+\end{center}
+
+Assume that Figure~\ref{fig:jumps} shows all jumps with $|z|>1$ in
+$P_D$. By \eqref{eq:tau},
+\begin{equation}\label{eq:exampletimes}
+ \tau_1=\tau_2=1,\qquad \tau_3=\tau_4=\tau_5=5/2,\qquad
+ \tau_N=\infty\quad(N\ge6).
+\end{equation}
+We have suppressed $D$ in \eqref{eq:exampletimes}. The times in
+\eqref{eq:tau} are nondecreasing and can coincide. In general, by
+\eqref{eq:levy}, only finitely many jumps in $P_D$ exceed one in
+absolute value almost surely. If there are any such jumps, take
+$N$ larger than their maximum absolute size. This threshold depends
+on the realization. If there are none, $\tau_N(D)=\infty$ for all $N\ge1$.
+
+\topic{Enlarging the domain.}
+The direction of the inequalities matters. For $A\subset D$ the larger
+cylinder may see a jump sooner. Raising the cutoff can only delay the
+first deleted jump. Thus \eqref{eq:tau} gives
+\begin{equation}\label{eq:orders}%
+ \LeanMarkDisplay{eq:orders}{Covered}%
+ A\subset D\ \Longrightarrow\ \tau_N(D)\le\tau_N(A),\qquad
+ N\le M\ \Longrightarrow\ \tau_N(D)\le\tau_M(D).
+\end{equation}
+
+
+\stage{The estimate for a fixed cutoff}{fixedestimate}
+\topic{Integrating the kernel.}
+At a fixed time difference $r>0$, we integrate over the interval
+or disk in Figure~\ref{fig:slices}. For $a>0$, let
+$k_a(r)=\int_{\R^d}G_r(y)^a\dd y$. In dimension one the interval
+has length $2r$ and the kernel is $1/2$. In dimension two, polar
+coordinates followed by $h=r^2-\rho^2$ give
+\begin{equation}\label{eq:radial}
+ k_a(r)=(2\pi)^{1-a}\int_0^r \rho(r^2-\rho^2)^{-a/2}\dd\rho
+       =\frac{(2\pi)^{1-a}}{2}\int_0^{r^2}h^{-a/2}\dd h .
+\end{equation}
+The integral in \eqref{eq:radial} is finite for $0<a<2$.
+Thus, from \eqref{eq:kernel},
+\begin{equation}\label{eq:power}%
+ \LeanMarkDisplay{eq:power}{Covered}%
+ k_a(r)=
+ \begin{cases}
+  2^{1-a}r,& d=1,\quad a>0,\\[2pt]
+  (2\pi)^{1-a}r^{2-a}/(2-a),& d=2,\quad 0<a<2 .
+ \end{cases}
+\end{equation}
+In particular, $k_1(r)=r$ in both dimensions. For the exponent
+in \eqref{eq:p} put
+\begin{equation}\label{eq:g}
+ g_p(r,y)=G_r(y)^p+\ind_{\{p\ge1\}}G_r(y),\qquad
+ K=\sup_{0<r\le T}\int_{\R^d}g_p(r,y)\dd y<\infty .
+\end{equation}
+The term $G^p$ in \eqref{eq:g} comes from the jumps and the term
+$G$ controls the drift. We will only need a bound on the spatial
+integral. Formula \eqref{eq:power} gives one uniformly for $0<r\le T$.
+
+\topic{The stochastic convolution.}
+Extend a predictable field $H$ on $Q$ by zero. Whenever the integrals
+exist, write
+\begin{equation}\label{eq:op}%
+ \LeanMarkDisplay{eq:op}{Covered}%
+ \begin{aligned}
+ S_NH(t,x)&=\int_QG_{t,x}(s,y)H(s,y)\,\LN(\dd s,\dd y),\\
+ SH(t,x)&=\int_QG_{t,x}(s,y)H(s,y)\,\Lambda(\dd s,\dd y).
+ \end{aligned}
+\end{equation}
+The output $(t,x)$ in \eqref{eq:op} may be anywhere in
+$[0,T]\times\R^d$. For $(t,x)\in Q$, \eqref{eq:nesting} shows
+that restricting the integral to $Q$ removes no point where
+$G_{t,x}$ is nonzero.
+
+\topic{Predictability.}
+For each fixed $(t,x)$ the stochastic integral gives a random variable.
+For the next integral we need a predictable field in $(t,x)$.
+The kernel $G_{t,x}(s,y)\ind_Q(s,y)$ is Borel and vanishes for
+$s\ge t$. The input is predictable and the noise has no fixed jump
+times. By \cite[Lemma~6.2, preprint]{Chong} we have an extended-real
+predictable version of \eqref{eq:op}. Set its nonfinite values to zero.
+At each fixed point where the integral exists this changes the value
+only on a null set.
+
+\LeanMark{lem:moment}{Covered}
+\begin{lemma}[Truncated convolution]\label{lem:moment}
+Fix the noise and take $p$ as in \eqref{eq:p}, with \eqref{eq:drift}
+if $p<1$. For some $C$ independent of $D,H,t,x$,
+\begin{equation}\label{eq:moment}
+ \E|S_NH(t,x)|^p\le C\int_0^t\int_{\K^D(s)}
+       g_p(t-s,x-y)\,\E|H(s,y)|^p\dd y\dd s .
+\end{equation}
+If the right side is finite, the integral on the left exists.
+\end{lemma}
+
+For example, if $\sup_Q\E|H|^p\le M$, then \eqref{eq:g} and
+\eqref{eq:moment} give
+\begin{equation}\label{eq:bound}
+ \sup_{0\le t\le T,\,x\in\R^d}\E|S_NH(t,x)|^p\le C T K M .
+\end{equation}
+The bound in \eqref{eq:bound} uses only the values of $H$ on $Q$.
+In particular it also holds when $x$ lies outside the domain where
+we want to solve the equation.
+
+\stage{Proof of the moment estimate}{momentproof}
+\begin{proof}[Proof of Lemma~\ref{lem:moment}]
+Fix $(t,x)$ and abbreviate $G=G_{t,x}$. Integrals without limits in
+this proof are over $Q$, with the mark variable in $\Rz$ when present.
+We start with $GH$ simple and predictable. Approximation will give
+the general case.
+
+For $a>0$, set $m_a(N)=\int_{0<|z|\le N}|z|^a\,\vnu$.
+Then
+\begin{equation}\label{eq:mark}
+ m_p(N)\le\int_{0<|z|\le1}|z|^p\,\vnu+N^p\nu(|z|>1)<\infty .
+\end{equation}
+Indeed, use \eqref{eq:p} and \eqref{eq:levy}. We also have $m_2(N)<\infty$.
+The bound in \eqref{eq:mark} may grow with $N$. We will compare
+solutions for fixed cutoffs before removing them.
+
+For a predictable function $F(s,y,z)$, with Borel dependence on $z$,
+we use compensation and the isometry
+\begin{align}
+ \E\int F\dd J&=\E\int F\dd m
+       &&(F\ge0),\label{eq:comp}\\
+ \E\left|\int F\dd\Jt\right|^2&=\E\int |F|^2\dd m
+       &&\left(\E\int |F|^2\dd m<\infty\right).\label{eq:iso}
+\end{align}
+For a predictable step on $(a,b']$, condition on $\F_a$. The
+Poisson count has mean and variance equal to its intensity.
+Disjoint sets of positions and marks give independent increments.
+This proves the formulas for elementary steps by addition.
+A monotone class argument gives \eqref{eq:comp}, and completion
+in $L^2(\PP\otimes m)$ gives \eqref{eq:iso}.
+
+\medskip\noindent\emph{Case $0<p<1$.}
+By \eqref{eq:drift} the compensation cancels the drift. The
+integral in \eqref{eq:op} is the sum of $zGH$ over $|z|\le N$.
+By subadditivity and \eqref{eq:comp},
+\begin{equation}\label{eq:sub}
+ \E|S_NH(t,x)|^p\le \E\int_{|z|\le N}|zGH|^p\dd J
+     =m_p(N)\int_Q G^p\E|H|^p\dsdy .
+\end{equation}
+Finiteness of \eqref{eq:sub} on the right gives a finite sum of
+$p$-th powers almost surely. This implies absolute convergence since
+$|a|\le |a|^p$ for $|a|\le1$, and only finitely many terms exceed one.
+
+\medskip\noindent\emph{Case $p\ge1$.}
+Compensate the jumps with $1<|z|\le N$ in \eqref{eq:cutoff}.
+For $F=zGH\ind_{\{0<|z|\le N\}}$ this gives
+\begin{equation}\label{eq:split}
+ S_NH(t,x)= b_N\int_Q GH\dsdy+\int F\dd\Jt,\qquad
+ b_N=b+\int_{1<|z|\le N}z\,\vnu .
+\end{equation}
+Since $\int_Q G\dsdy\le\int_0^t(t-s)\dd s=t^2/2$ by \eqref{eq:power},
+Jensen's inequality for $G\dsdy$ gives, for $t>0$,
+\begin{equation}\label{eq:driftp}
+ \E\left|b_N\int_Q GH\dsdy\right|^p
+ \le |b_N|^p(t^2/2)^{p-1}\int_Q G\,\E|H|^p\dsdy .
+\end{equation}
+At $t=0$ the integral vanishes. For the martingale in \eqref{eq:split},
+first keep only $|z|>\eps$. The count is finite. Given the count,
+the jump times have a joint density and hence are distinct almost surely.
+The compensator is continuous, so the quadratic variation is the sum of
+the squared jumps. The Burkholder--Davis--Gundy inequality
+\cite[Theorem~1.1]{MR} gives
+\begin{equation}\label{eq:bdg}%
+ \LeanMarkDisplay{eq:bdg}{Not covered}%
+ \E\left|\int F\dd\Jt\right|^p
+       \le C_p\E\left(\int|F|^2\dd J\right)^{p/2}.
+\end{equation}
+
+\stage{The two ranges of martingale moments}{martingale}
+\emph{When $1\le p\le2$,} we have $p/2\le1$.
+Subadditivity and \eqref{eq:comp} give
+\begin{equation}\label{eq:smallbdg}
+ \E\left(\int |F|^2\dd J\right)^{p/2}
+ \le\E\int |F|^p\dd J
+ =m_p(N)\int_Q G^p\E|H|^p\dsdy .
+\end{equation}
+Combining \eqref{eq:split}--\eqref{eq:smallbdg} proves \eqref{eq:moment}
+in this range.
+
+\medskip\noindent\emph{When $p>2$,} we are in dimension one. Set $q=p/2$.
+We need to control a power $q>1$ of a positive sum. For a nonnegative
+predictable $f$,
+\begin{equation}\label{eq:positive}
+ \E\left(\int f\dd J\right)^q
+ \le C_q\left\{\E\left(\int f\dd m\right)^q+\E\int f^q\dd m\right\}.
+\end{equation}
+To prove \eqref{eq:positive}, first take bounded $f$ on a set of
+finite intensity. Write $A_s$ for the sum of $f$ up to time $s$.
+At each jump use $(a+c)^q-a^q\le C_q(a^{q-1}c+c^q)$ for $a,c\ge0$.
+Summing and applying \eqref{eq:comp} to the predictable integrands gives
+\begin{equation}\label{eq:absorb}
+ \begin{aligned}
+ \E A_T^q
+ &\le C_q\E\int(A_{s-}^{q-1}f+f^q)\dd m\\
+ &\le \tfrac12\E A_T^q+
+     C'_q\left\{\E\left(\int f\dd m\right)^q+\E\int f^q\dd m\right\}.
+ \end{aligned}
+\end{equation}
+In \eqref{eq:absorb} use $A_{s-}\le A_T$ and Young's inequality.
+Subtraction is valid since $A_T$ is bounded by a constant times a
+Poisson count. Monotone convergence gives \eqref{eq:positive}.
+
+Apply \eqref{eq:positive} to $f=|F|^2$. The last term is
+$m_p(N)\int_Q G^p\E|H|^p\dsdy$. For the first, Jensen's inequality gives
+\begin{equation}\label{eq:variance}
+ \E\left(\int |F|^2\dd m\right)^q
+ \le m_2(N)^q\left(\int_Q G^2\dsdy\right)^{q-1}
+               \int_Q G^2\E|H|^p\dsdy .
+\end{equation}
+In dimension one, $G^2=G/2$ by \eqref{eq:kernel}. Thus
+\eqref{eq:variance} is bounded by a constant times
+$\int_Q G\E|H|^p\dsdy$. This proves \eqref{eq:moment} for $p>2$
+by \eqref{eq:driftp}, \eqref{eq:bdg} and \eqref{eq:positive}.
+
+\medskip\noindent\emph{Passage to general inputs.}
+For simple $GH$, the part omitted in \eqref{eq:bdg} tends to zero
+in $L^2$ by \eqref{eq:iso}. Fatou's lemma along a subsequence gives
+the bound as $\eps\downarrow0$. Now assume the right side of
+\eqref{eq:moment} is finite. Truncate $GH$ at height $n$ and round
+toward zero in steps of $2^{-n}$ to obtain simple predictable $Y_n$.
+For each simple predictable $Y$ with $|Y|\le|GH-Y_n|$, apply the
+simple case to $Y/G$, with $0/0=0$. Indeed $G(Y/G)=Y$ and on $\{G>0\}$,
+\begin{equation}\label{eq:dom}
+ |Y/G|\le|H-Y_n/G|\le |H|,\qquad |H-Y_n/G|\longrightarrow0 .
+\end{equation}
+Dominated convergence in \eqref{eq:moment} using \eqref{eq:dom}
+gives $\E|I^{\LN}(Y)|^p\to0$ uniformly over such $Y$. To pass to
+the Daniell mean \eqref{eq:dan}, use
+\begin{equation}\label{eq:probability}
+ \E[1\wedge |X|]\le
+ \begin{cases}
+   \E|X|^p,&0<p<1,\\
+   (\E|X|^p)^{1/p},&p\ge1 .
+ \end{cases}
+\end{equation}
+Taking the supremum in \eqref{eq:probability} over the simple
+integrals $X=I^{\LN}(Y)$ gives $\|GH-Y_n\|_{\LN,0}\to0$.
+This proves integrability. Fatou's lemma along an almost surely
+convergent subsequence gives \eqref{eq:moment} for $H$.
+\end{proof}
+
+% ----------------------------------------------------------------------
+\clearpage
+\section{Proofs of the main results}\label{sec:main}
+\noindent\textsf{\large\bfseries\color{Teal}Theorem~\ref{thm:plc}.
+Existence and uniqueness}\par\smallskip
+\noindent In \eqref{eq:stopped} there are two choices to make, the domain $D$
+and the cutoff $N$. We will use the two orders in \eqref{eq:orders}
+separately.
+\begin{itemize}
+ \item At fixed $D$, compare cutoffs $N\le M$. The solutions agree
+ on $\{t\le\tau_N(D)\}$ by \eqref{eq:consistent}. This lets us remove
+ the cutoff on one bounded region.
+ \item At fixed $N$, compare domains $A\subset D$. By
+ \eqref{eq:nesting} all the points needed on $Q_T(A)$ already lie in
+ $Q_T(A)$. This gives \eqref{eq:consistentQ} after the cutoff is removed.
+\end{itemize}
+
+\begin{proof}[Proof of Theorem~\ref{thm:plc}]
+We use the assumptions of Section~\ref{sec:model} and the region
+$Q=Q_T(D)$ of Section~\ref{sec:cone}. Throughout this proof the
+time horizon $T$ stays fixed.
+
+\medskip\noindent\emph{Step 1. The local equation with a cutoff.}
+Fix a bounded domain $D$ and an integer $N\ge1$. We seek a
+predictable field satisfying the restricted equation almost surely
+at each fixed $(t,x)\in[0,T]\times\R^d$,
+\begin{equation}\label{eq:truncD}
+ u^{(D,N)}(t,x)=w(t,x)+\int_0^t\int_{\K^D(s)}
+       G_{t,x}(s,y)\sigma(u^{(D,N)}(s,y))\,\LN(\dd s,\dd y).
+\end{equation}
+The restriction to $\K^D(s)$ in \eqref{eq:truncD} is the indicator
+$\ind_{\K^D(s)}(y)$ in \spa{proof of Theorem~3.1, Step~1}.
+The cutoff $N$ concerns the size of a jump. The region $\K^D(s)$
+concerns its location. Every input point in \eqref{eq:truncD} lies in $Q$.
+Once the values on $Q$ are known, the right side determines the
+field at all other points. We therefore solve first on $Q$ and
+write $u_N$ for the restriction of $u^{(D,N)}$ to $Q$.
+
+For $(t,x)\in Q$ define the Picard iterates by
+\begin{equation}\label{eq:picard}%
+ \LeanMarkDisplay{eq:picard}{Covered}%
+ u_{N,0}=w,\qquad
+ u_{N,n+1}(t,x)=w(t,x)+S_N(\sigma(u_{N,n}))(t,x),\qquad n\ge0 .
+\end{equation}
+The integrand in \eqref{eq:picard} uses $\sigma(u_{N,n}(s,y))$
+at the earlier point $(s,y)$. By \eqref{eq:nesting} all such points
+are in $Q$. We use the predictable version from
+\cite[Lemma~6.2]{Chong} before taking the next step.
+
+Let $c_p=2^{\max(p-1,0)}$. By subadditivity for $p<1$ and convexity for
+$p\ge1$, $|a+b|^p\le c_p(|a|^p+|b|^p)$. Hence \eqref{eq:lip} gives
+\begin{equation}\label{eq:growth}
+ \sup_Q\E|\sigma(f)|^p\le c_p\big(|\sigma(0)|^p+L^p\sup_Q\E|f|^p\big).
+\end{equation}
+Start from \eqref{eq:freebound} on a ball containing $\K^D(0)$.
+By \eqref{eq:growth} and \eqref{eq:bound}, every iterate in
+\eqref{eq:picard} exists and has bounded $p$-moment on $Q$.
+
+For two such inputs $f,h$, \eqref{eq:moment} and \eqref{eq:lip} give
+\begin{equation}\label{eq:difference}
+ \begin{aligned}
+ &\E|S_N(\sigma(f)-\sigma(h))(t,x)|^p\\
+ &\qquad\le C L^p\int_0^t\int_{\K^D(s)}
+    g_p(t-s,x-y)\,\E|f(s,y)-h(s,y)|^p\dd y\dd s .
+ \end{aligned}
+\end{equation}
+The constants in \eqref{eq:difference} are independent of the
+iteration index. For example, if
+$\sup_{(s,y)\in Q}\E|f(s,y)-h(s,y)|^p\le M$, then by \eqref{eq:g}
+the right side of \eqref{eq:difference} is at most $CL^p K M t$.
+A second application integrates the bound $CL^p K M s$ from $0$
+to $t$ and gives $(CL^p K)^2 M t^2/2$. Figure~\ref{fig:simplex}
+shows the origin of the factor $1/2$.
+
+\stage{Convergence of the Picard iterates}{picardconvergence}
+Write $\Delta_n=u_{N,n+1}-u_{N,n}$,
+$A=\sup_Q\E|\Delta_0|^p$ and $B=CL^pK$, with $C$ from
+\eqref{eq:difference} and $K$ from \eqref{eq:g}. We claim that
+\begin{equation}\label{eq:factorial}%
+ \LeanMarkDisplay{eq:factorial}{Partial}%
+ \E|\Delta_n(t,x)|^p\le A\,\frac{B^nt^n}{n!},
+ \qquad n\ge0,\quad(t,x)\in Q .
+\end{equation}
+For $n=0$ this is the definition of $A$. If \eqref{eq:factorial}
+holds at level $n$, insert it at $(s,y)$ on the right side of
+\eqref{eq:difference}. The integral in $y$ is bounded using
+\eqref{eq:g}, so
+\begin{equation}\label{eq:induction}
+ \E|\Delta_{n+1}(t,x)|^p\le
+     B\int_0^t A\,\frac{B^ns^n}{n!}\dd s
+     =A\,\frac{B^{n+1}t^{n+1}}{(n+1)!}.
+\end{equation}
+This proves the claim. Each repetition of \eqref{eq:induction} adds
+one ordered time, exactly as in Figure~\ref{fig:simplex} and
+\eqref{eq:simplex}. No smallness assumption on $T$ or $L$ is needed.
+
+\topic{Choosing the limit.}
+Taking $t\le T$ in \eqref{eq:factorial} and applying the ratio test gives
+\begin{equation}\label{eq:summable}
+ \begin{aligned}
+  &\sum_{n\ge0}\sup_{(t,x)\in Q}\|\Delta_n(t,x)\|_{L^p(\PP)}
+      <\infty &&(p\ge1),\\
+  &\sum_{n\ge0}\sup_{(t,x)\in Q}\E|\Delta_n(t,x)|^p
+      <\infty &&(0<p<1).
+ \end{aligned}
+\end{equation}
+At each fixed point the first line of \eqref{eq:summable} implies
+$\sum_n\E|\Delta_n|<\infty$. In the second case
+$\sum_n|\Delta_n|^p<\infty$ almost surely, so the series converges
+absolutely as in \eqref{eq:sub}. Define $u_N=w+\sum_{n\ge0}\Delta_n$
+on the predictable set of absolute convergence and put $u_N=0$
+elsewhere. This gives one predictable field on $Q$.
+
+For $p\ge1$ apply the triangle inequality in $L^p$ to the tail of
+the series. For $p<1$ use subadditivity of the $p$-th power. By
+\eqref{eq:summable},
+\begin{equation}\label{eq:limit}
+ \sup_Q\E|u_{N,n}-u_N|^p\longrightarrow0,\qquad
+ \sup_Q\E|u_N|^p<\infty .
+\end{equation}
+With $f=u_{N,n}$ and $h=u_N$, the right side of \eqref{eq:difference}
+is bounded by $BT\sup_Q\E|u_{N,n}-u_N|^p$. Thus \eqref{eq:limit}
+allows passage to the limit in \eqref{eq:picard}. At each fixed
+$(t,x)\in Q$ we obtain
+\begin{equation}\label{eq:fixed}
+ u_N(t,x)=w(t,x)+S_N(\sigma(u_N))(t,x)\as
+\end{equation}
+
+\topic{Uniqueness for a fixed cutoff.}
+If $f,h$ both solve \eqref{eq:fixed} with bounded $p$-moments on $Q$,
+apply \eqref{eq:difference} to them. Start with $A=\sup_Q\E|f-h|^p$
+and repeat \eqref{eq:induction}. This bounds $\E|f(t,x)-h(t,x)|^p$
+by $AB^nt^n/n!$ for every $n$, so the two fields agree at each
+fixed point almost surely. In dimension one, every $p\ge2$ in
+\eqref{eq:limit} gives a finite second moment. Uniqueness at $p=2$
+therefore identifies all these constructions.
+
+\topic{Values outside $Q$.}
+For all $(t,x)$ define $u^{(D,N)}=w+S_N(\sigma(u_N))$ using
+\eqref{eq:op}. This agrees with $u_N$ on $Q$ by \eqref{eq:fixed}.
+The inputs in \eqref{eq:truncD} consequently agree almost everywhere
+by Tonelli's theorem and give the same integrals by \eqref{eq:comp}.
+Equations \eqref{eq:freebound}, \eqref{eq:bound} and \eqref{eq:limit}
+yield
+\begin{equation}\label{eq:boundedD}
+ \sup_{0\le t\le T,\, |x|\le R}\E|u^{(D,N)}(t,x)|^p<\infty\qquad(R>0).
+\end{equation}
+Any other solution of \eqref{eq:truncD} satisfying \eqref{eq:boundedD}
+agrees on $Q$ by uniqueness there. The equation then gives agreement
+everywhere, at each fixed point almost surely.
+
+
+\stage{Comparison up to a stopping time}{comparestep}
+\emph{Step 2. Comparing two cutoffs.}
+Fix $D$ and $N$. Consider two solutions $f,h$ on $Q$ with the same
+initial data, $\sigma$ and Poisson measure $J$. Each solution can use
+either the full noise or a cutoff at least $N$. Let
+$\eta\le\tau_N(D)$ be a stopping time. Suppose
+\begin{equation}\label{eq:compclass}
+ \sup_{(s,y)\in Q}\E\!\left[\ind_{\{s\le\eta\}}
+       \big(|f(s,y)|^p+|h(s,y)|^p\big)\right]<\infty .
+\end{equation}
+At a fixed $(t,x)\in Q$ subtract the two equations.
+The free waves cancel. On $\{t\le\eta\}$, apply the local identity
+\eqref{eq:local} in Appendix~\ref{app:stop} to each integral. This gives
+\begin{equation}\label{eq:compare}
+ \begin{aligned}
+ Z(t,x)&:=\ind_{\{t\le\eta\}}(f(t,x)-h(t,x))
+      =\ind_{\{t\le\eta\}}S_N H_\eta(t,x)\as\\
+ H_\eta(s,y)&:=\ind_{\{s\le\eta\}}
+      \big(\sigma(f(s,y))-\sigma(h(s,y))\big).
+ \end{aligned}
+\end{equation}
+There are two indicators in \eqref{eq:compare}. The event
+$\{t\le\eta\}$ refers to the observation time. At an earlier time $s$,
+we may not yet know if it occurs. It stays outside the integral.
+The process $s\mapsto\ind_{\{s\le\eta\}}$ is adapted and
+left-continuous, hence predictable. It can multiply the input,
+as illustrated in Figure~\ref{fig:stop}.
+
+\begin{center}
+\begin{tikzpicture}[x=1.17cm,y=1cm,font=\small]
+ \foreach \row/\stop/\test in {1.47/8.3/{t\le\eta},0/4.4/{\eta<t}}{
+    \node[anchor=east,text=Ink] at (-.42,\row) {$\test$};
+    \draw[plcaxis] (0,\row)--(9.5,\row);
+    \draw[Teal,line width=2.2pt] (0,\row)--(\stop,\row);
+    \draw[Copper,line width=.9pt] (\stop,\row-.15)--(\stop,\row+.15) node[above,text=Copper] {$\eta$};
+    \fill[Ink] (0,\row) circle (1.25pt) node[below=2pt] {$0$};
+    \fill[Ink] (2.15,\row) circle (1.45pt) node[below=2pt] {$s$};
+    \draw[Ink,line width=.9pt] (6.7,\row-.13)--(6.7,\row+.13);
+    \node[below=4pt] at (6.7,\row) {$t$};
+ }
+ \node[anchor=west,text=Teal] at (9.65,1.47) {$Z=f-h$};
+ \node[anchor=west,text=Stone] at (9.65,0) {$Z=0$};
+\end{tikzpicture}
+\figtext{fig:stop}{Two possible positions of the stopping time.
+The input at $s$ passes the test $s\le\eta$ in both rows. Only the
+first row passes the test $t\le\eta$ in \eqref{eq:compare}.
+The green segment ends at $\eta$.}
+\end{center}
+
+By \eqref{eq:lip}, $|H_\eta(s,y)|\le L|Z(s,y)|$. Discard the outer
+indicator when taking an upper bound. From \eqref{eq:moment} we get
+\begin{equation}\label{eq:recursive}
+ \E|Z(t,x)|^p\le C L^p\int_0^t\int_{\K^D(s)}
+       g_p(t-s,x-y)\E|Z(s,y)|^p\dd y\dd s .
+\end{equation}
+Let $A_\eta=\sup_Q\E|Z|^p$, finite by \eqref{eq:compclass}.
+The right side of \eqref{eq:recursive} involves the same function
+at earlier times inside $Q$. Starting with the bound $A_\eta$ and
+repeating \eqref{eq:induction}, we obtain for every $n\ge0$
+\begin{equation}\label{eq:zero}%
+ \LeanMarkDisplay{eq:zero}{Partial}%
+ \E|Z(t,x)|^p\le A_\eta\frac{B^nt^n}{n!}\longrightarrow0 .
+\end{equation}
+Thus at each fixed point $f(t,x)=h(t,x)$ almost surely on
+$\{t\le\eta\}$. This argument works for $p<1$ as well, since it only
+uses moments of the difference.
+
+\topic{Agreement before a deleted jump.}
+For $M\ge N$, apply \eqref{eq:zero} to $f=u_M$ and $h=u_N$ with
+$\eta=\tau_N(D)$. The moment bound \eqref{eq:limit} gives
+\eqref{eq:compclass}, so
+\begin{equation}\label{eq:consistent}%
+ \LeanMarkDisplay{eq:consistent}{Covered}%
+ u_M(t,x)=u_N(t,x)\quad\text{on }\{t\le\tau_N(D)\}\as
+\end{equation}
+At a fixed time $t$, the two fields use the same jumps in $Q$
+on $\{t<\tau_N(D)\}$. The inclusion of equality in \eqref{eq:consistent}
+is justified for deterministic $t$ by \eqref{eq:law}. We never
+identify the two noise measures at their first deleted jump.
+
+\stage{Putting the local solutions together}{paste}
+\emph{Step 3. Removing the cutoff.}
+Write $\tau_N=\tau_N(D)$. At time $t$, use the first $N$ for which
+$t\le\tau_N$. For $(t,x)\in Q$ put
+\begin{equation}\label{eq:paste}%
+ \LeanMarkDisplay{eq:paste}{Covered}%
+ u^Q(t,x)=\ind_{\{t\le\tau_1\}}u_1(t,x)
+       +\sum_{N\ge2}\ind_{\{\tau_{N-1}<t\le\tau_N\}}u_N(t,x).
+\end{equation}
+The intervals in \eqref{eq:paste} are disjoint, as in Figure~\ref{fig:paste}. Their indicators
+are differences of predictable processes of the form
+$\ind_{\{t\le\tau_N\}}$. They cover $[0,T]$ almost surely by
+\eqref{eq:tau}. The sum itself defines a predictable field, even on
+the exceptional set.
+
+\begin{center}
+\begin{tikzpicture}[x=3.05cm,y=1cm,font=\small]
+ \foreach \x/\val in {0/0,1/1,2.5/{5/2},4/{4=T}}{
+    \draw[plcguide] (\x,-.3)--(\x,1.26);
+    \node[below=2pt] at (\x,-.31) {$\val$};
+ }
+ \draw[plcaxis] (-.08,-.3)--(4.35,-.3) node[right] {$t$};
+ \foreach \a/\b/\h/\cc/\nm in {0/1/1.1/Teal/u_1,1/2.5/.74/Copper/u_3,2.5/4/.38/Teal/u_6}{
+   \draw[\cc,line width=1.55pt] (\a,\h)--(\b,\h) node[midway,above=2pt,text=\cc] {$\nm$};
+   \filldraw[fill=white,draw=\cc,line width=.9pt] (\a,\h) circle[radius=2.35pt];
+   \fill[\cc] (\b,\h) circle[radius=2.65pt];
+ }
+ \fill[Teal] (0,1.1) circle[radius=2.65pt];
+ \node[anchor=south,text=Stone] at (1,1.38) {$\tau_1=\tau_2$};
+ \node[anchor=south,text=Stone] at (2.5,1.38) {$\tau_3=\tau_4=\tau_5$};
+\end{tikzpicture}
+\figtext{fig:paste}{The times from \eqref{eq:exampletimes}. A filled
+endpoint is included and an open endpoint is excluded. Since some
+times coincide, $u_2$, $u_4$ and $u_5$ have empty intervals.}
+\end{center}
+
+On $\{t\le\tau_N\}$ the chosen index is at most $N$.
+Comparison \eqref{eq:consistent} therefore gives, at every fixed point,
+\begin{equation}\label{eq:identify}
+ \ind_{\{t\le\tau_N\}}u^Q(t,x)=\ind_{\{t\le\tau_N\}}u_N(t,x)\as
+\end{equation}
+In particular, \eqref{eq:limit} yields
+\begin{equation}\label{eq:wholeQ}
+ \sup_{(t,x)\in Q}\E[\ind_{\{t\le\tau_N(D)\}}|u^Q(t,x)|^p]<\infty .
+\end{equation}
+The bound in \eqref{eq:wholeQ} covers every point at which we will
+evaluate the input in \eqref{eq:mild}.
+
+\topic{Existence of the integral for the full noise.}
+Fix $(t,x)\in Q$. The equality in \eqref{eq:identify} holds almost surely
+for each fixed $(s,y)\in Q$. Integrate the indicator of disagreement
+over $Q$ and use Tonelli's theorem. We obtain
+\begin{equation}\label{eq:inputequal}
+ \ind_{\{s\le\tau_N\}}\sigma(u^Q(s,y))
+  =\ind_{\{s\le\tau_N\}}\sigma(u_N(s,y))
+ \quad\text{for }\PP\otimes\mathrm ds\otimes\mathrm dy
+ \text{-a.e. }(\omega,s,y)\text{ on }\Omega\times Q .
+\end{equation}
+Multiplication by $G_{t,x}$ preserves \eqref{eq:inputequal}. The
+difference then has Daniell mean zero by the argument following
+\eqref{eq:mild}. Thus the two integrals agree whenever one exists.
+
+By \eqref{eq:wholeQ} and \eqref{eq:moment}, the stopped input
+$\ind_{\{s\le\tau_N\}}G_{t,x}\sigma(u^Q)\ind_Q$ is integrable against
+$\LN$. Restoring the jumps with $|z|>N$ adds a finite sum by
+\eqref{eq:deletion}. Thus each stopped input is also integrable against
+$\Lambda$. Since $\tau_N\uparrow\infty$ almost surely, \eqref{eq:exhaustint}
+gives integrability of the full input against $\Lambda$.
+
+
+\topic{Checking the equation.}
+Apply \eqref{eq:local}, then \eqref{eq:inputequal}, and finally
+\eqref{eq:stop} for $\LN$. For each fixed $(t,x)\in Q$, the
+following equalities hold almost surely on $\{t\le\tau_N\}$.
+\begin{equation}\label{eq:restore}
+ \begin{aligned}
+ S(\sigma(u^Q))(t,x)
+ &= S_N(\ind_{\{s\le\tau_N\}}\sigma(u^Q))(t,x)\\
+ &= S_N(\ind_{\{s\le\tau_N\}}\sigma(u_N))(t,x)\\
+ &= S_N(\sigma(u_N))(t,x)=u_N(t,x)-w(t,x).
+ \end{aligned}
+\end{equation}
+The last equality is \eqref{eq:fixed}. By \eqref{eq:identify} and
+\eqref{eq:restore}, $u^Q$ satisfies \eqref{eq:mild} on $\{t\le\tau_N\}$.
+Take the countable union over $N$. It has probability one.
+
+\stage{Why two local solutions agree}{consistency}
+\emph{Step 4. Restriction to a smaller region.}
+First extend the solution on $Q=Q_T(D)$ to the restricted equation
+on all of space, as in \spa{Remark~3.2}. For each $(t,x)$ set
+$u^{(D)}(t,x)=w(t,x)+S(\sigma(u^Q))(t,x)$, using the predictable
+version in \cite[Lemma~6.2]{Chong}. For points outside $Q$, the same
+integrability argument applies because \eqref{eq:bound} holds for
+every output and all inputs belong to $Q$.
+
+On $Q$ the extension agrees with $u^Q$ by \eqref{eq:restore}.
+Hence, by the same Tonelli argument as in \eqref{eq:inputequal},
+\begin{equation}\label{eq:restricted}
+ u^{(D)}(t,x)=w(t,x)+\int_0^t\int_{\R^d}
+ G_{t,x}(s,y)\ind_{\K^D(s)}(y)\sigma(u^{(D)}(s,y))\,\Lambda(\dd s,\dd y)
+ \as
+\end{equation}
+Repeating \eqref{eq:restore} for this output identifies $u^{(D)}$
+with $u^{(D,N)}$ on $\{t\le\tau_N(D)\}$. By \eqref{eq:boundedD},
+\begin{equation}\label{eq:restrictedmoment}
+ \sup_{0\le t\le T,\,|x|\le R}
+ \E[\ind_{\{t\le\tau_N(D)\}}|u^{(D)}(t,x)|^p]<\infty
+ \qquad (R>0,\ N\ge1).
+\end{equation}
+A solution of \eqref{eq:restricted} in the class \eqref{eq:restrictedmoment}
+is unique. Compare on $Q$ by \eqref{eq:zero} with $\eta=\tau_N(D)$,
+take the union over $N$, and use \eqref{eq:restricted} outside $Q$.
+
+\begin{center}
+\begin{tikzpicture}[x=1.02cm,y=1.08cm,font=\small]
+ \fill[Faint] (-6,0)--(-2.6,3.4)--(2.6,3.4)--(6,0)--cycle;
+ \draw[plcedge,draw=Teal!65] (-6,0)--(-2.6,3.4)--(2.6,3.4)--(6,0);
+ \filldraw[plcedge,fill=Mist] (-4.4,0)--(-1,3.4)--(1,3.4)--(4.4,0)--cycle;
+ \filldraw[fill=Sand,draw=Copper,line width=.8pt] (-2.15,0)--(.55,2.7)--(3.25,0)--cycle;
+ \draw[plcaxis] (-6.45,0)--(6.45,0) node[right] {$y$};
+ \draw[plcaxis] (-6.29,-.09)--(-6.29,3.98) node[left] {$s$};
+ \draw[plcguide] (-6.15,3.4)--(-2.6,3.4);
+ \node[left] at (-6.29,3.4) {$T$};
+ \draw[Teal,line width=1.45pt] (-1,3.4)--(1,3.4) node[midway,above=1pt] {$\overline A$};
+ \draw[plcrad] (-2.6,4.12)--(2.6,4.12) node[midway,above=1pt] {$\overline D$};
+ \draw[plcguide] (-2.6,3.48)--(-2.6,4.21) (2.6,3.48)--(2.6,4.21);
+ \node[text=Teal] at (-3.53,1.71) {$Q_D$};
+ \node[text=Ink] at (-1.95,1.28) {$Q_A$};
+ \node[plcdot] at (.55,2.7) {};
+ \node[below=5pt,inner sep=1pt] at (.55,2.44) {$(t,x)$};
+ \node[text=Copper] at (.55,.9) {$\C_{t,x}$};
+\end{tikzpicture}
+\figtext{fig:nested}{For $A\subset D$ write $Q_A=Q_T(A)$ and
+$Q_D=Q_T(D)$. Every earlier point needed at $(t,x)\in Q_A$ belongs
+to $Q_A$. The part of $Q_D$ outside $Q_A$ cannot affect the answer.}
+\end{center}
+
+For $A\subset D$, \eqref{eq:Q} gives $Q_A\subset Q_D$ as in
+Figure~\ref{fig:nested}. At the same
+cutoff $N$, both iterations start with $w$. If the $n$-th iterates
+agree on $Q_A$ at every fixed point almost surely, \eqref{eq:nesting}
+and Tonelli's theorem give agreement of the integrals in
+\eqref{eq:picard} on $Q_A$. This proves agreement by induction.
+Passing to the limit in \eqref{eq:limit} identifies the two truncated
+solutions there.
+
+By \eqref{eq:orders}, $\tau_N(D)\le\tau_N(A)$. Use
+\eqref{eq:identify} on $\{t\le\tau_N(D)\}$ and then let $N\to\infty$.
+For each fixed $(t,x)\in Q_A$ we obtain
+\begin{equation}\label{eq:consistentQ}%
+ \LeanMarkDisplay{eq:consistentQ}{Covered}%
+ u^{Q_A}(t,x)=u^{Q_D}(t,x)\as
+\end{equation}
+
+
+\medskip\noindent\emph{Step 5. A single field on all of space.}
+Put $Q_j=Q_T(B_j(0))$ for $j\ge1$, $Q_0=\varnothing$.
+Extend each local field by zero outside its domain and set
+\begin{equation}\label{eq:global}
+ u(t,x)=\sum_{j\ge1}\ind_{Q_j\setminus Q_{j-1}}(t,x)\,u^{Q_j}(t,x).
+\end{equation}
+The sets in \eqref{eq:global} are disjoint, deterministic and Borel.
+They cover $[0,T]\times\R^d$ by \eqref{eq:ball}, so $u$ is predictable.
+Every bounded $D$ lies in some $B_j(0)$. By \eqref{eq:consistentQ},
+$u=u^Q$ at each fixed point of $Q$ almost surely. Apply Tonelli's
+theorem as in \eqref{eq:inputequal} and use \eqref{eq:nesting}.
+Then \eqref{eq:global} solves \eqref{eq:mild}, and
+\eqref{eq:wholeQ} gives \eqref{eq:stopped}.
+
+\stage{Uniqueness on the whole space}{uniqueness}
+\emph{Step 6. Why we use a larger ball.}
+Let $v$ be a second mild solution satisfying \eqref{eq:stopped}.
+For a fixed $D$, we want equality on $[0,T]\times\overline D$.
+The estimate \eqref{eq:recursive} uses points of $Q=Q_T(D)$, which
+may extend beyond $\overline D$. To bound both solutions at all
+these points, let $R_D=\sup_{x\in D}|x|$ and take
+\begin{equation}\label{eq:larger}
+ D'=B_{R_D+T+1}(0),\qquad
+ \K^D(s)\subset\K^D(0)\subset D',\qquad
+ \tau_N(D')\le\tau_N(D).
+\end{equation}
+Indeed $|y|\le R_D+T$ on $\K^D(0)$, and the last inequality in
+\eqref{eq:larger} is \eqref{eq:orders}. Any ball containing
+$\K^D(0)$ would do.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+ \filldraw[draw=Stone,fill=Ivory,dashed] (0,0) circle (2.18);
+ \filldraw[plcedge,fill=Faint] (0,0) circle (1.77);
+ \filldraw[draw=Teal!80,fill=Mist] (0,0) circle (1.29);
+ \filldraw[draw=Copper!90,fill=Sand,line width=.8pt] (0,0) circle (.74);
+ \node at (0,.04) {$D$};
+ \node[plcdot] at (.94,.37) {};
+ \node[text=Copper,above=2pt] at (.94,.37) {$y$};
+ \draw[Stone!85] (1.89,1.09)--(2.54,1.44)--(3.1,1.44);
+ \node[anchor=west] at (3.19,1.44) {$D'$};
+ \node[anchor=west,text=Stone] at (5.15,1.44) {Where we apply \eqref{eq:stopped}};
+ \draw[Teal!85] (1.75,.26)--(2.55,.46)--(3.1,.46);
+ \node[anchor=west] at (3.19,.46) {$\K^D(0)$};
+ \node[anchor=west,text=Stone] at (5.15,.46) {All possible input positions};
+ \draw[Teal!85] (1.16,-.56)--(2.55,-.54)--(3.1,-.54);
+ \node[anchor=west] at (3.19,-.54) {$\K^D(s)$};
+ \node[anchor=west,text=Stone] at (5.15,-.54) {Input positions at time $s$};
+ \draw[Copper!85] (.43,-.60)--(2.55,-1.52)--(3.1,-1.52);
+ \node[anchor=west] at (3.19,-1.52) {$D$};
+ \node[anchor=west,text=Stone] at (5.15,-1.52) {Where we want uniqueness};
+\end{tikzpicture}
+\figtext{fig:larger}{A disk $D$ and the larger ball $D'$ in
+\eqref{eq:larger}. The marked $y$ belongs to $\K^D(s)$ but lies
+outside $D$. The hypothesis on $D'$ controls the moment at $y$.}
+\end{center}
+
+Apply \eqref{eq:stopped} on $D'$ as in Figure~\ref{fig:larger}.
+Then \eqref{eq:compclass} holds on $Q$ for $u,v$ with
+$\eta=\tau_N(D')$. By \eqref{eq:zero} the two solutions agree
+at each fixed $(t,x)\in Q$ almost surely on $\{t\le\tau_N(D')\}$.
+Let $N\to\infty$ and then vary $D$. This proves uniqueness.
+\end{proof}
+
+\noindent\emph{Proof of Remark~\ref{rem:restriction}.}
+The field \eqref{eq:global} agrees with $u^Q$ on $Q$ up to
+modification, and so does the solution of \eqref{eq:restricted}.
+The inclusion in \eqref{eq:union} proves the assertion.\hfill\qedsymbol
+
+\medskip
+\phantomsection\label{sec:compareproof}
+\pdfbookmark[2]{Comparison with other stopping times}{comparison}
+\noindent\textsf{\large\bfseries\color{Teal}Theorem~\ref{thm:comparison}.
+Uniqueness with other stopping times}
+\begin{proof}
+Fix $D$ and choose $R$ with $\K^D(0)\subset B_R(0)$.
+We stop both solutions at the earlier of the two stopping times,
+\begin{equation}\label{eq:common}
+ \rho_N=\tau_N(D)\wedge\eta_N,\qquad \rho_N\uparrow\infty
+ \quad\text{almost surely}.
+\end{equation}
+For $u$ use \eqref{eq:wholeQ} and \eqref{eq:global}. For $v$ use
+\eqref{eq:other}. For each $(s,y)\in Q$ the minimum in
+\eqref{eq:common} gives
+\begin{equation}\label{eq:twoevents}
+ \begin{aligned}
+ &\E\big[\ind_{\{s\le\rho_N\}}(|u(s,y)|^p+|v(s,y)|^p)\big]\\
+ &\qquad\le
+ \E\big[\ind_{\{s\le\tau_N(D)\}}|u(s,y)|^p\big]
+ +\E\big[\ind_{\{s\le\eta_N\}}|v(s,y)|^p\big].
+ \end{aligned}
+\end{equation}
+The right side of \eqref{eq:twoevents} is uniformly bounded on $Q$.
+Thus \eqref{eq:compclass} holds with $\eta=\rho_N$. Neither sequence
+of stopping times has to dominate the other.
+Apply \eqref{eq:zero} and take the union over $N$.
+This gives equality at each fixed point of $Q$ almost surely.
+Varying $D$ proves \spa{Theorem~3.3}.
+\end{proof}
+
+\LeanMark{rem:agreement}{Covered}
+\begin{property}\label{rem:agreement}
+Suppose the large jumps have a finite $q$-moment as in
+\spa{Assumption~2}. Take the solution of \spa{Theorem~2.5} for the
+same data, coefficient and noise. Its stopping times use the threshold
+$j(1+|y|^\alpha)$ with $\alpha>d/q$. Its bound is \eqref{eq:other}
+with $p\ge\max(2,q)$ in dimension one and the exponent $p$ of
+\eqref{eq:introcond} with $q\le p$ in dimension two.
+Theorem~\ref{thm:comparison} gives agreement with \eqref{eq:global}
+up to modification, as in \spa{Remark~3.4}.
+\end{property}
+
+% ----------------------------------------------------------------------
+\clearpage
+\appendix
+\section{Stopping the stochastic integral}\label{app:stop}
+In \eqref{eq:compare} the upper limit $t$ is fixed. We stop the input
+at a random time $\eta$, as in \spa{Appendix~A}.
+
+\topic{The integral.}
+For a predictable set $A$ of bounded space-time support, insert
+$\ind_A(\omega,s,y)$ in all three terms of \eqref{eq:basis} or its
+truncation. This defines an $L^0(\PP)$-valued measure $M(A)$ on
+predictable sets. Countable additivity in probability follows from
+dominated convergence for the drift, \eqref{eq:iso} and finiteness of
+the large-jump count. See \cite[Appendix~A]{CDH}. For a simple field
+$Y=\sum_{i=1}^k a_i\ind_{A_i}$, put
+$I^M(Y)=\sum_{i=1}^k a_iM(A_i)$. For predictable $H$, the Daniell mean is
+\begin{equation}\label{eq:dan}
+ \|H\|_{M,0}=\sup_{\substack{Y\ \text{simple predictable}\\ |Y|\le|H|}}
+                     \E[1\wedge |I^M(Y)|] .
+\end{equation}
+We call $H$ integrable if $\|H-Y_n\|_{M,0}\to0$ for simple predictable
+$Y_n$. Then $I^M(H)$ is the limit in probability of $I^M(Y_n)$.
+Restriction to a predictable set decreases \eqref{eq:dan}.
+
+If $F\in\F_a$ and $H$ is integrable and supported at times $s>a$, then
+\begin{equation}\label{eq:pull}%
+ \LeanMarkDisplay{eq:pull}{Covered}%
+ I^M(\ind_FH)=\ind_F I^M(H)\as
+\end{equation}
+Indeed, \eqref{eq:pull} is the multiplier property of $M$ on simple
+fields. Restrict the approximations to $s>a$ and pass to the limit
+using \eqref{eq:dan}. The event is known at the start of the interval.
+
+\LeanMark{lem:stop}{Covered}
+\begin{lemma}[Stopping at the input time]\label{lem:stop}
+For fixed $t\in[0,T]$ write $I_t^M$ for integration over
+$(0,t]\times\R^d$. If $H$ is integrable there and $\eta$ is a
+stopping time, then
+\begin{equation}\label{eq:stop}
+ \ind_{\{t\le\eta\}}I_t^M(H)
+    =\ind_{\{t\le\eta\}}I_t^M(\ind_{\{s\le\eta\}}H)\as
+\end{equation}
+\end{lemma}
+\begin{proof}
+The case $t=0$ is immediate. Replace $\eta$ by $\eta\wedge t$.
+First suppose that $\eta$ takes values in a grid
+$0=r_0<\cdots<r_k=t$. Then
+\begin{equation}\label{eq:grid}
+ \ind_{\{0<s\le\eta\}}
+   =\sum_{i=0}^{k-1}\ind_{\{\eta>r_i\}}\ind_{(r_i,r_{i+1}]}(s).
+\end{equation}
+Since $\{\eta>r_i\}\in\F_{r_i}$, we can apply \eqref{eq:pull}
+separately on each interval of \eqref{eq:grid}. On $\{t\le\eta\}$
+all the multipliers equal one. Adding the integrals proves \eqref{eq:stop}
+for this grid.
+
+For arbitrary $\eta\le t$, round up on the dyadic grid as in
+Figure~\ref{fig:grid} by setting
+\begin{equation}\label{eq:round}
+ \eta_n=t\,2^{-n}\left\lceil 2^n\eta/t\right\rceil,\qquad
+ \eta_n\downarrow\eta .
+\end{equation}
+\begin{center}
+\begin{tikzpicture}[x=1.42cm,y=1cm,font=\small]
+  \foreach \h/\sp/\stop/\name in {1.02/2/6/2,0/1/5/3}{
+    \node[anchor=east,text=Ink] at (-.40,\h) {Grid $n=\name$};
+    \draw[Ink!60] (0,\h)--(8,\h);
+    \draw[Teal,line width=2pt] (0,\h)--(4.4,\h);
+    \draw[Copper,line width=2pt] (4.4,\h)--(\stop,\h);
+    \foreach \i in {0,...,8}{
+       \pgfmathtruncatemacro{\md}{mod(\i,\sp)}
+       \ifnum\md=0\relax\draw[Ink!70] (\i,\h-.10)--(\i,\h+.10);\fi
+    }
+    \fill[Copper] (\stop,\h) circle[radius=2.25pt];
+    \node[anchor=west] at (8.05,\h) {$t$};
+  }
+  \draw[densely dashed,Teal] (4.4,-.16)--(4.4,1.26)
+      node[above,inner sep=1pt] {$\eta$};
+  \node[above=2pt,text=Copper] at (6,1.02) {$\eta_2=3t/4$};
+  \node[below=2pt,text=Copper] at (5,0) {$\eta_3=5t/8$};
+\end{tikzpicture}
+\figtext{fig:grid}{Rounding up in \eqref{eq:round} keeps the whole
+interval $(0,\eta]$. The extra interval $(\eta,\eta_n]$ shrinks to
+the empty set. Rounding down could lose a jump at $\eta$.}
+\end{center}
+
+At each grid point $r$, $\{\eta_n\le r\}=\{\eta\le r\}$, so $\eta_n$
+is a stopping time. Multiply \eqref{eq:stop} for $\eta_n$ by
+$\ind_{\{t\le\eta\}}$. By \eqref{eq:round}, the input indicators
+decrease to $\ind_{\{s\le\eta\}}$, including $s=\eta$. With $|H|$
+as a bound, dominated convergence for \eqref{eq:dan}
+\cite[Theorem~A.1]{CDH} gives convergence in probability of the
+integrals. This proves \eqref{eq:stop}.
+\end{proof}
+
+\clearpage
+\markright{A\quad Stopping the stochastic integral}
+\panel{Removing the stopping and restoring jumps}{restorejumps}
+\topic{From stopped inputs to the full input.}
+Let $R_j$ be nondecreasing stopping times tending to infinity almost
+surely. Suppose $H$ is predictable, supported in $(0,t]\times\R^d$,
+and $H_j=\ind_{\{s\le R_j\}}H$ is integrable for each $j$.
+If $Y$ is simple predictable with $|Y|\le |H-H_j|$, then
+$\ind_{\{s\le R_j\}}Y=0$. By Lemma~\ref{lem:stop}, $I_t^M(Y)=0$ on
+$\{t\le R_j\}$ almost surely. Taking the supremum in \eqref{eq:dan} gives
+\begin{equation}\label{eq:exhaustint}%
+ \LeanMarkDisplay{eq:exhaustint}{Covered}%
+ \|H-H_j\|_{M,0}\le\PP(R_j<t)\longrightarrow0 .
+\end{equation}
+Choose a simple $Y_j$ supported in $(0,t]$ with
+$\|H_j-Y_j\|_{M,0}\le1/j$. For each test $|Y|\le|H-Y_j|$ in
+\eqref{eq:dan}, its restriction to $s\le R_j$ is bounded by $|H_j-Y_j|$.
+By \eqref{eq:stop}, the two test integrals agree on $\{t\le R_j\}$.
+Thus $\|H-Y_j\|_{M,0}\le 1/j+\PP(R_j<t)\to0$, as in
+\eqref{eq:exhaustint}. This proves integrability before \eqref{eq:restore}.
+
+\topic{Deleting jumps.}
+Let $H_0$ be finite and predictable, supported on $(0,t]\times\K^D(0)$.
+If either integral on the left exists, both exist and
+\begin{equation}\label{eq:deletion}%
+ \LeanMarkDisplay{eq:deletion}{Covered}%
+ I_t^\Lambda(H_0)-I_t^{\LN}(H_0)
+ =\int_{(0,t]\times\K^D(0)\times\{|z|>N\}}zH_0(s,y)\dd J\as
+\end{equation}
+For simple fields, subtract \eqref{eq:cutoff} from \eqref{eq:basis}.
+In general take simple predictable $H_n\to H_0$ pointwise with
+$|H_n|\le|H_0|$. By \cite[Theorem~A.1]{CDH} the error in \eqref{eq:dan}
+tends to zero for the given integrator. For the other integrator the
+error is at most this error plus
+$\E[1\wedge\sum|z|\,|H_n(s,y)-H_0(s,y)|]$, where the sum runs over
+the deleted jumps. There are only finitely many such jumps almost surely,
+so this expectation tends to zero by dominated convergence. Passing to
+the limit proves \eqref{eq:deletion}.
+
+\topic{The identity used for comparison.}
+On $\{t<\tau_N(D)\}$ the sum in \eqref{eq:deletion} is zero.
+Since $t$ is fixed, \eqref{eq:law} gives $\PP(t=\tau_N(D))=0$.
+Suppose $SH(t,x)$ exists. Set $H_0=\ind_{\{0<s\le t\}}G_{t,x}H\ind_Q$.
+For any stopping time $\eta\le\tau_N(D)$, use \eqref{eq:deletion}
+and then \eqref{eq:stop} with $\LN$ to obtain
+\begin{equation}\label{eq:local}%
+ \LeanMarkDisplay{eq:local}{Covered}%
+ \ind_{\{t\le\eta\}}SH(t,x)=
+ \ind_{\{t\le\eta\}}S_N(\ind_{\{s\le\eta\}}H)(t,x)\as
+\end{equation}
+For a cutoff $M\ge N$ on the left of \eqref{eq:local}, delete only
+$N<|z|\le M$. The count in \eqref{eq:tau} agrees with its left
+limit almost surely at each fixed positive time, since the intensity
+in \eqref{eq:basis} has no time atoms. At the first arrival, if finite,
+the count is positive and its left limit is zero.
+
+\clearpage
+\section{Scope of the formal verification}\label{sec:formal}
+\subsection{Coverage by result}\label{sec:lean-coverage}
+Lean~4 proves both theorems, both remarks and both lemmas in these
+notes, with the qualifications in the table. In particular,
+Remark~\ref{rem:agreement} takes the solution of \spa{Theorem~2.5}
+and its stopped bounds as given. The proof of
+Theorem~\ref{thm:plc} uses neither of these inputs.
+
+\topic{How to use the table.}
+Click a margin mark to reach its row. Click the result or equation
+number to return. A mark beside a statement includes the formulas
+in that statement. A mark beside a display refers to that display
+alone. Each Lean name below starts with \texttt{WavePLC.}
+
+\smallskip
+\noindent\emph{Covered} means that Lean proves the stated result with
+the qualifications in its row. \emph{Partial} means that only the
+indicated part is proved. \emph{Not covered} means that the assertion
+has no proof in this project. Intermediate steps may be unmarked.
+
+\begin{LeanTable}
+\LeanRow{Theorem}{thm:plc}{For $d=1$ one solution satisfies \eqref{eq:stopped}
+for all finite $p\ge2$. For $d=2$ take $p$ from \eqref{eq:introcond}.
+Uniqueness is up to modification. On the line $p=2$ suffices for uniqueness. \LeanDecl{SPA.theorem_3_1a} and \LeanDecl{SPA.theorem_3_1b}.}
+\LeanRow{Remark}{rem:restriction}{The restricted equation has a unique
+solution in its class. At each fixed point of $Q_T(D)$ it agrees almost
+surely with the full solution. \LeanDecl{SPA.remark_3_2_one} and
+\LeanDecl{SPA.remark_3_2_two}.}
+\LeanRow{Theorem}{thm:comparison}{For a second solution satisfying
+\eqref{eq:other} the two sequences of stopping times may differ.
+\LeanDecl{SPA.theorem_3_3_one} and \LeanDecl{SPA.theorem_3_3_two}.}
+\LeanRow{Remark}{rem:agreement}{Given the solution and bounds of
+\spa{Theorem~2.5}, Lean verifies the spatial stopping times and the
+comparison. \LeanDecl{spatial_clocks}, \LeanDecl{SPA.remark_3_4_one}
+and \LeanDecl{SPA.remark_3_4_two}.}
+\LeanRow{Lemma}{lem:moment}{Finiteness of the right side of
+\eqref{eq:moment} gives existence and the bound. For fixed noise $C$ is
+uniform in $D,H,t,x$. \LeanDecl{Cutoff.convolution_one}
+and \LeanDecl{Cutoff.convolution_two}.}
+\LeanRow{Lemma}{lem:stop}{The indicator at the fixed upper limit stays
+outside the integral. The input is stopped on $(0,\eta]$.
+\LeanDecl{Appendix.stop_at_input}.}
+\LeanDisplayRow{eq:tau}{The two conventions at time zero agree almost
+surely. Almost surely the times are eventually infinite.
+\LeanDecl{tau_eq_paperClock}, \LeanDecl{tau_stopping},
+\LeanDecl{tau_mono} and \LeanDecl{tau_escape}.}
+\LeanDisplayRow{eq:freebound}{Both initial conditions give a Borel free wave
+bounded on each $[0,T]\times\overline B_R(0)$.
+\LeanDecl{DataOne.freeWave} and \LeanDecl{DataTwo.freeWave}.}
+\LeanDisplayRow{eq:mild}{Using simple predictable tests with bounded
+space-time support gives the same mild equation.
+\LeanDecl{Appendix.boundedMild_iff}.}
+\LeanDisplayRow{eq:nesting}{The closed backward cone of each point of $Q$
+lies in $Q$, including its boundary. \LeanDecl{Domain.backward_closed}.}
+\LeanDisplayRow{eq:law}{The survival probability holds up to and including
+$T$. Consecutive times may coincide.
+\LeanDecl{tau_survival} and \LeanDecl{tau_tie_positive}.}
+\LeanDisplayRow{eq:orders}{Enlarging the domain and raising the cutoff
+give the two opposite inequalities. \LeanDecl{tau_domain} and \LeanDecl{tau_mono}.}
+\LeanDisplayRow{eq:power}{The two integrals are evaluated for $r>0$ in the
+stated ranges of the power. \LeanDecl{greenOne_power} and \LeanDecl{greenTwo_mass}.}
+\LeanDisplayRow{eq:op}{The stochastic convolutions admit predictable
+modifications on the set where the integrals exist.
+\LeanDecl{chong_lemma_6_2} gives the case of \cite[Lemma~6.2]{Chong}
+used here.}
+\LeanDisplayRow{eq:bdg}{The proof in the notes uses the
+Burkholder--Davis--Gundy inequality \cite[Theorem~1.1]{MR}.
+Lean proves Lemma~\ref{lem:moment} by a different argument, described
+in Section~\ref{sec:lean-checks}.}
+\LeanDisplayRow{eq:picard}{Starting at $w$, the iterates converge almost
+surely at each point of $Q$. The $p$-moment of the error tends to zero
+uniformly on $Q$. \LeanDecl{Cutoff.fixed_cutoff_one} and
+\LeanDecl{Cutoff.fixed_cutoff_two}.}
+\LeanDisplayRow{eq:factorial}{The increments and the error have factorial bounds
+for some finite $A,B$. The choices $A=\sup_Q\E|\Delta_0|^p$ and
+$B=CL^pK$ are made in the written proof.
+\LeanDecl{Cutoff.successive} and \LeanDecl{Cutoff.error}.}
+\LeanDisplayRow{eq:zero}{Lean proves the bound with unspecified finite
+constants and proves that the stopped moment is zero.
+\LeanDecl{factorial_bound} and \LeanDecl{DifferenceStep.fixed_zero}.}
+\LeanDisplayRow{eq:consistent}{Two cutoffs agree up to the first jump
+deleted by the lower cutoff, at each fixed point.
+\LeanDecl{Cutoff.consistent_on_slab}.}
+\LeanDisplayRow{eq:paste}{The sum defines a predictable field.
+It agrees with $u_N$ on $\{t\le\tau_N(D)\}$ at each fixed point.
+\LeanDecl{Cutoff.predictable_paste} and \LeanDecl{Cutoff.paste_agrees}.}
+\LeanDisplayRow{eq:consistentQ}{Nested domains give the same values on the
+smaller cone. This yields one solution on the full space.
+\LeanDecl{Cutoff.nested} and \LeanDecl{Cutoff.Family.construct}.}
+\LeanDisplayRow{eq:pull}{An event known at time $a$ can be taken outside
+an integral supported at times $s>a$. \LeanDecl{Appendix.multiplier}.}
+\LeanDisplayRow{eq:exhaustint}{The Daniell mean bound, its limit and
+existence of the full integral. \LeanDecl{Appendix.stopped_mean_le},
+\LeanDecl{Appendix.stopped_mean_limit} and \LeanDecl{Appendix.remove_stopping}.}
+\LeanDisplayRow{eq:deletion}{Either integral exists if the other does.
+Their difference is the sum over the deleted jumps.
+\LeanDecl{Appendix.cutoff_exists_iff} and \LeanDecl{Appendix.delete_jumps}.}
+\LeanDisplayRow{eq:local}{The stopped and truncated integrals agree on
+$\{t\le\eta\}$ for each fixed $t$ when $\eta\le\tau_N(D)$.
+\LeanDecl{Appendix.local_identity}.}
+\end{LeanTable}
+
+\topic{Why the constants do not affect uniqueness.}
+For each fixed $(t,x)$ and each fixed cutoff, the stopped moment on
+the left of \eqref{eq:zero} is independent of $n$. The right side
+tends to zero for \emph{any} finite nonnegative constants independent
+of $n$. Indeed, if $Bt>0$, the ratio of consecutive factors
+$(Bt)^n/n!$ is $Bt/(n+1)$. If $Bt=0$, the bound vanishes from
+$n=1$ on. Thus the formal bound proves the equality needed in
+\eqref{eq:consistent} and in Theorem~\ref{thm:comparison}.
+
+\topic{How to read the stopping identity.}
+In \eqref{eq:local} the time $t$ is fixed first. In Lean,
+\texttt{before} $\eta\ t$ denotes the event $\{t\le\eta\}$. On this event the
+stopped input agrees with the original input up to $t$, by
+\eqref{eq:stop}. The deletion formula \eqref{eq:deletion} then allows
+the change of integrator. Substituting the random time $\tau_N(D)$
+for $t$ would require a different statement.
+
+\clearpage
+\begingroup\small
+\subsection{Formal setting and checks}\label{sec:lean-checks}
+\noindent\textbf{Noise and solutions.}
+The input is the filtered probability space, the drift $b$, the
+L\'evy measure $\nu$ and the adapted Poisson random measure $J$ of
+\eqref{eq:basis}. The joint law of the increments on disjoint future
+sets includes their independence of the past. The
+\href{https://github.com/JuanJimenez961/levy-integration-lean/tree/2ec8aeba8576a49f6a1e38d7976465952ac53681}{\texttt{LevyIntegration} library
+at \texttt{2ec8aeba8576}} constructs the stochastic integral.
+The definition in \eqref{eq:dan} gives the same integral for
+\eqref{eq:mild}. Predictability follows from the version of
+\cite[Lemma~6.2]{Chong} for this basis. Each equality of solutions
+holds almost surely at each fixed $(t,x)$. The exceptional set may
+depend on the point.
+
+\topic{The estimate.}
+Lean fixes the noise before choosing $C$ in \eqref{eq:moment}.
+The written proof shows that $T,N,p,b,\nu$ suffice.
+Lean uses a ball of radius $T$ about the observation point.
+For $p\le2$ the proof uses a moment bound for the L\'evy integral.
+For $p>2$ it starts with the isometry, expands the square of the
+compensated sum and doubles the power. Splitting the input at a
+variable height and integrating in that height gives the intermediate
+powers. This proves \eqref{eq:moment} without assuming \eqref{eq:bdg}.
+
+\topic{Pasting and stopping.}
+For \eqref{eq:global} the formal proof takes growing balls and the
+eventually common value at each fixed point. Agreement on nested
+cones justifies this choice by \eqref{eq:consistentQ}. For
+\eqref{eq:stop} the formal proof uses locality. The two inputs coincide
+on $\{t\le\eta\}$ up to time $t$. Appendix~\ref{app:stop} gives the
+proof by rounding the stopping time up. No construction from Section~2
+of \cite{Jimenez} is used to prove Theorem~\ref{thm:plc}.
+
+\topic{Software and axioms.}
+The proof sources use Lean~4.36.0 and
+\href{https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842}{Mathlib
+at \texttt{fc4f59e577fe}}. The local build used the proof sources at
+revision \texttt{e10a3a41424b}. We used Le Chen's
+\href{https://github.com/lean-pkg/lean-pkg/tree/c160a4b878288bfeaa75a2e786ca8f5febc2edae}{\texttt{lean-pkg} 0.33.0}
+to check \texttt{claims.yaml}, \texttt{coverage.yaml} and the local
+build and axiom receipt. These files link Lean names to the results of
+\spa{Section~3} numbered as in
+\href{https://arxiv.org/abs/2310.05907v2}{arXiv:2310.05907v2}.
+
+\topic{Verification protocol.}
+From the root of the project, run the following commands with
+\texttt{lean-pkg} installed.
+\begin{quote}\small\ttfamily
+lake exe cache get\\
+sh scripts/check.sh\\
+lake env leanchecker -{}-fresh -{}-verbose WavePLC\\
+sh scripts/verify-export.sh
+\end{quote}
+The second command checks the source files, builds the library, runs
+\texttt{Guide.lean} and checks all 44 theorem names in the table.
+The audit covers all 69 modules of \texttt{WavePLC} and the imported
+\texttt{LevyIntegration} library. The proofs use only
+\texttt{propext}, \texttt{Quot.sound} and \texttt{Classical.choice}.
+The third command replays the proofs in a fresh Lean kernel.
+The last command checks one export with Lean, NanoDa and con-leche.
+The local receipt records the build, the axioms and the kernel replay.
+Comparing the Lean statements with the text, as in
+Section~\ref{sec:lean-coverage}, requires reading both.
+
+\topic{What is assumed about the noise.}
+At time $s$ the counts up to $s$ are $\F_s$-measurable. Counts on
+disjoint future sets are jointly independent of $\F_s$. This is the
+convention used in \eqref{eq:basis} and \texttt{LevyIntegration.Noise}.
+The model is given. Neither proof needs to construct a new probability
+space carrying $J$. The Section~3 entries of \texttt{coverage.yaml}
+state this input explicitly.
+
+\topic{How to check a mark.}
+For example, the mark beside \eqref{eq:exhaustint} leads to three
+statements. The first bounds the omitted part, the second proves
+convergence to zero and the third constructs the full integral.
+After importing \texttt{WavePLC}, the command
+\texttt{\#check WavePLC.Appendix.stopped\_mean\_limit} displays
+the middle statement. The hypotheses of these statements can be
+read in \texttt{WavePLC/Appendix/Stopping.lean}.
+
+\topic{What the files record.}
+The file \texttt{stamps.yaml} records the label, status, theorem
+names through their claim identifiers, and a digest of each statement.
+The check also compares the source up to the end of the table.
+It rejects a change of status or an exchange of two theorem names.
+The files in \texttt{review/} identify the sources for each session.
+The guide \texttt{LEAN\_GUIDE.md} connects the statements to the
+Lean files and explains how to run the examples in \texttt{Guide.lean}.
+Section~\ref{sec:certificate} gives the scope of this verification.
+
+\topic{Limits of the verification.}
+The local receipt ties the build to a fixed set of sources. The check
+reconstructs that set in a temporary directory. It provides no
+independent attestation of authorship or publication. A change to the
+mathematical statements calls for a new comparison with the Lean code.
+\endgroup
+
+\clearpage
+\begingroup\small
+\subsection{Certificate of formalization and review}\label{sec:certificate}
+\noindent{\color{Teal}\rule{\linewidth}{1.15pt}}\par
+\noindent{\sffamily\bfseries\color{Ink}Lean 4 kernel verification\hfill
+\texttt{WavePLC}\enspace\texttt{e10a3a41424b}}\par
+\noindent{\sffamily\color{Stone}Blind multi-persona adversarial review\hfill
+21 December 2026\enspace UTC}\par
+\noindent{\color{Teal}\rule{\linewidth}{.45pt}}\par
+\smallskip
+\noindent\textbf{Both main theorems are formalized in both dimensions.}
+For the filtered Poisson model in \eqref{eq:basis}, Lean checks all four
+cases below. The solution is predictable and satisfies \eqref{eq:mild}.
+Uniqueness means equality almost surely at each fixed $(t,x)$.
+
+\medskip
+\noindent\begin{tabular}{@{}p{.245\linewidth}@{\hspace{.025\linewidth}}p{.73\linewidth}@{}}
+\toprule
+{\sffamily\bfseries Result in \cite{Jimenez}} & {\sffamily\bfseries Conclusion checked in Lean}\\
+\midrule
+Theorem~\ref{thm:plc}(a) &
+For $d=1$ one solution satisfies \eqref{eq:stopped} for all finite
+$p\ge2$. The second moment bound suffices for uniqueness.\\[4pt]
+Theorem~\ref{thm:plc}(b) &
+For $d=2$ existence and uniqueness hold for the prescribed
+$0<p<2$ in \eqref{eq:introcond}, with drift cancellation for $p<1$.\\[4pt]
+Theorem~\ref{thm:comparison}, $d=1,2$ &
+For the same data, coefficient and noise, a solution with
+\eqref{eq:other} agrees with the first. Its stopping times may differ.\\
+\bottomrule
+\end{tabular}
+
+\topic{Other results.}
+Lean proves the cone agreement of Remark~\ref{rem:restriction}.
+For Remark~\ref{rem:agreement} it proves the comparison given the
+second solution and its stopped bounds. The Section~2 construction
+of \cite{Jimenez} is outside this certificate. The stopping argument
+covers the basis in \eqref{eq:basis} and its truncations.
+
+\topic{Degree of coverage.}
+Of the 25 entries, 22 are covered, two are partial and one is
+unproved here. The table cites 44 distinct Lean theorems.
+For \eqref{eq:factorial} and \eqref{eq:zero} Lean proves the required
+bounds with finite constants, leaving the specific choices in the text
+unchecked. The counts refer to Section~\ref{sec:lean-coverage} alone.
+
+\topic{The written proof and the Lean proof may differ.}
+The general inequality \eqref{eq:bdg} is used only in the written
+proof. Lean proves \eqref{eq:moment} by other estimates. The kernel
+checks a proof against its formal statement. Agreement with the text
+requires a separate reading.
+
+\topic{Blind review by GPT-6.3 Astra.}
+Three fresh sessions examined the written proof, the Lean sources and
+their correspondence separately. A fourth checked the correspondence
+again. The reviewers found no fatal error in the main theorems. The
+comparison in Remark~\ref{rem:agreement} assumes the bound from
+\spa{Theorem~2.5}.
+
+\smallskip\noindent
+The reviewers received no chat history, author credits, stamps or prior
+verdicts. All used the same model. The editor knew the author's request
+and selected the materials. This limits what can be claimed about
+independence. For the prompts, reports and file hashes see
+\texttt{REVIEW.md} and \texttt{review/}.
+\endgroup
+
+\par\vspace{12pt}
+\begingroup\small
+\pdfbookmark[1]{References}{plcreferences}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3pt}
+\bibitem{Jimenez}
+J.~J. Jim\'enez. Stochastic wave equation with heavy-tailed noise:
+Uniqueness of solutions and past light-cone property.
+\emph{Stochastic Process. Appl.} \textbf{178} (2024), 104479.
+\href{\doiSPA}{doi:10.1016/j.spa.2024.104479}.
+\bibitem{Balan}
+R.~Balan. Stochastic wave equation with L\'evy white noise.
+\emph{ALEA, Lat. Am. J. Probab. Math. Stat.} \textbf{20} (2023), 463--496.
+\href{https://doi.org/10.30757/ALEA.v20-16}{doi:10.30757/ALEA.v20-16}.
+\bibitem{Chong}
+C.~Chong. L\'evy-driven Volterra equations in space and time.
+\emph{J. Theoret. Probab.} \textbf{30} (2017), 1014--1058.
+\href{https://doi.org/10.1007/s10959-015-0662-4}{doi:10.1007/s10959-015-0662-4}.
+Preprint, arXiv:1407.8092.
+\bibitem{CDH}
+C.~Chong, R.~C. Dalang and T.~Humeau. Path properties of the solution
+to the stochastic heat equation with L\'evy noise.
+\emph{Stoch. Partial Differ. Equ. Anal. Comput.} \textbf{7} (2019), 123--168.
+\href{https://doi.org/10.1007/s40072-018-0124-y}{doi:10.1007/s40072-018-0124-y}.
+\bibitem{MR}
+C.~Marinelli and M.~R\"ockner. On the maximal inequalities of
+Burkholder, Davis and Gundy.
+\emph{Expo. Math.} \textbf{34} (2016), 1--26.
+\href{https://doi.org/10.1016/j.exmath.2015.01.002}{doi:10.1016/j.exmath.2015.01.002}.
+\end{thebibliography}
+\endgroup
+\end{document}

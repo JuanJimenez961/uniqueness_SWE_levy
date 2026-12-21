@@ -1,0 +1,16 @@
+{
+  "schema": "lower-receipt/1",
+  "commit": "e10a3a41424b36c125f28f97d042041a174ba0f6",
+  "lean_toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "sorry_count": 0,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "report_sha256": "eb41d4d1df9fd93bfa518f07081a6f27cf3110ccebbb728cc4aa4c85cbc6b3b7",
+  "job_id": "local-20261221T004627Z",
+  "checker": "sh scripts/verify-export.sh + fresh Lean kernel + tracked source scan",
+  "generated_at": "2026-12-21T00:58:14+00:00"
+}

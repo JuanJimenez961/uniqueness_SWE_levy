@@ -1,0 +1,130 @@
+# The identifiers below use the wave-plc/ prefix in claims.yaml.
+# Hashes are SHA-256 on UTF-8 LaTeX with LF line endings.
+schema: wave-plc-stamps/2
+through_table_sha256: b133c2b93a9256b5b4866e6b049c8973cad76d3df483ce5122d625c04d174358
+rows:
+  - label: thm:plc
+    kind: Theorem
+    status: Covered
+    claims: [spa-line, spa-plane]
+    statement_sha256: 3f959094024fc85a6b5e957a82b6b0c9ce5764525ff0ce5db25c1b13e477135c
+  - label: rem:restriction
+    kind: Remark
+    status: Covered
+    claims: [cone-line, cone-plane]
+    statement_sha256: ebbf131a5cb7149e6b36ed235c21a82db868a6ad42cb241492ec4388f82e130c
+  - label: thm:comparison
+    kind: Theorem
+    status: Covered
+    claims: [other-line, other-plane]
+    statement_sha256: e7a4d2a40db49087ddf0ace07a151498ee80dcf0c7da55cba29117af87bf29f5
+  - label: rem:agreement
+    kind: Remark
+    status: Covered
+    claims: [spatial-times, spatial-line, spatial-plane]
+    statement_sha256: 1fbf0d43341cfe75119b66f8052317627e2b0d31cc6349c46f3f53b226b5e6a3
+  - label: lem:moment
+    kind: Lemma
+    status: Covered
+    claims: [moment-line, moment-plane]
+    statement_sha256: f604653adb8136427513972d7ae82e13fb4f6b1a23318316013f770041a036d4
+  - label: lem:stop
+    kind: Lemma
+    status: Covered
+    claims: [stopping]
+    statement_sha256: 8640d6583b9165bc0dbd925d4fd1cab62843778c5ba27f461b64f7c0071e7089
+  - label: eq:tau
+    kind: Display
+    status: Covered
+    claims: [tau-clock, tau-stopping, tau-level, tau-escape]
+    statement_sha256: d15b73711c97b5b7ff80ee58fcf01555a200157efb243a12dc68957a2ee92f41
+  - label: eq:freebound
+    kind: Display
+    status: Covered
+    claims: [free-line, free-plane]
+    statement_sha256: 295fd0a6481e10fb2a4f436089d8ae98f706f67491a45e3b069785eb8a135dad
+  - label: eq:mild
+    kind: Display
+    status: Covered
+    claims: [mild]
+    statement_sha256: 7260d208ac85b280f8ea72c48eb790dcdaed00ec6dc41c0087e73c004a3f0f43
+  - label: eq:nesting
+    kind: Display
+    status: Covered
+    claims: [nesting]
+    statement_sha256: 8716bc220e8cee77a78b84b36366aaefda74d374e438c0230face417cf8ebf31
+  - label: eq:law
+    kind: Display
+    status: Covered
+    claims: [tau-survival, tau-ties]
+    statement_sha256: 1e2f09b1c1bd2b24b88b477dd98a7a0eea881a6442cd477d2dd9cad4c6c41d47
+  - label: eq:orders
+    kind: Display
+    status: Covered
+    claims: [tau-domain, tau-level]
+    statement_sha256: 5c98e20c794b032d95295b8bf4de55870cf03038f18abda4146aced82410b2f8
+  - label: eq:power
+    kind: Display
+    status: Covered
+    claims: [kernel-line, kernel-plane]
+    statement_sha256: edbe921e5f7ccca67f5d296bac577c1a2fe2e55ba5508182bfa55a617b72e954
+  - label: eq:op
+    kind: Display
+    status: Covered
+    claims: [predictable]
+    statement_sha256: ccf5a8f66cd99536faf8f7ae45dbd793714c0b7e0377b419967a39c64b16cda3
+  - label: eq:bdg
+    kind: Display
+    status: Not covered
+    claims: []
+    statement_sha256: 7983b65246cf1e23dc8e742e54f2077879abeda8e1299bb32c76cb2b597cdc5b
+  - label: eq:picard
+    kind: Display
+    status: Covered
+    claims: [picard-line, picard-plane]
+    statement_sha256: 96da48d970772c888115e627480c5fe1b9d2dc7746f16e0f9f16282d1f42a316
+  - label: eq:factorial
+    kind: Display
+    status: Partial
+    claims: [increment, error]
+    statement_sha256: a0157b6ff63eec70d2b55f29450b2f83525afb70c793287b8121dd6f29def503
+  - label: eq:zero
+    kind: Display
+    status: Partial
+    claims: [iteration, zero]
+    statement_sha256: af6367c4388cd989987d62d531231bccfa9c153464d31e3beddf50efee88b5d6
+  - label: eq:consistent
+    kind: Display
+    status: Covered
+    claims: [consistent]
+    statement_sha256: ff424fb1f30bad7c11311cd2277b0489bd0c8704bc5db6597dd9f456ae4bc2eb
+  - label: eq:paste
+    kind: Display
+    status: Covered
+    claims: [paste, agreement]
+    statement_sha256: 9310d8e1e8e8500e59ca65dc4d6b50a2584f9c18701ca8a5381035956550964f
+  - label: eq:consistentQ
+    kind: Display
+    status: Covered
+    claims: [nested, full]
+    statement_sha256: 9217ef43345e4b06b04c84ffb032735f385cc3b64b66f61a2bed3fe005235ba9
+  - label: eq:pull
+    kind: Display
+    status: Covered
+    claims: [multiplier]
+    statement_sha256: f5dcbfc934b253a0d24af6eadf1759b7457633b71afc101ea6fa40f6d23d9b9b
+  - label: eq:exhaustint
+    kind: Display
+    status: Covered
+    claims: [mean, mean-limit, remove]
+    statement_sha256: 4df7e9776e0589c80b765a17d2a5c716628ccec739b8f4157ef4330e280a6c72
+  - label: eq:deletion
+    kind: Display
+    status: Covered
+    claims: [deletion-exists, deletion]
+    statement_sha256: 965619dcdabefc024c58f2b343a592dbf4a6854f83984c5ab155c9db8b1f3f3b
+  - label: eq:local
+    kind: Display
+    status: Covered
+    claims: [local]
+    statement_sha256: d728c5ae18667233980881c3572a06ca6e40da93e57efc8aac36fb4a9917ca24

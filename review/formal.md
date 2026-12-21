@@ -1,0 +1,11 @@
+**Verdict.** No fatal error or circular hypothesis identified in the source. I did not compile Lean, check dependencies against a kernel, or compare against an external paper.
+
+**Mathematical content.** Given `Noise` (probability space, usual filtration, adapted Poisson random measure with independent future counts, Lévy measure and drift), Lipschitz coefficient and positive finite horizon, `SPA.theorem_3_1a` supplies one predictable line solution for continuous displacement and measurable locally bounded velocity, with every stopped power \(p\ge2\). `theorem_3_1b` uses planar \(C^1\) displacement, locally \(L^Q\) velocity for some \(Q>2\), and one specified \(0<p<2\) with finite small-jump \(p\)-moment. Below one, drift must equal the small-jump first integral. The index variant chooses \(1\le p<2\). Neither requires a positive tail moment.
+
+`free` uses wave convolution and its time derivative, prescribing displacement at zero. `DaniellMild` requires the stochastic convolution equation at each observation via `Extension`, with simple integrals grounded in `BasisValue` (drift, raw large jumps and compensated small jumps). No solution assumption enters `Noise`. `Examples.line_example` and `plane_example` exhibit nonvacuous unit-drift cases with solution \(t^2/2\).
+
+**Substantive scope.** `InClass` bounds expectations of \(|u(t,x)|^p1_{\{t\le\tau_n\}}\) uniformly on each bounded set’s closed slab. `tau` uses the entire time-zero footprint. Uniqueness requires `OnDomains` for competitors (open connected domains suffice), or `theorem_3_3_*` requires local bounds under increasing, escaping stopping times. `Modification` permits observation-dependent exceptional sets. A predictable spike at a diffuse, initially known random spatial point with zero coefficient illustrates why simultaneous equality cannot follow. Remark 3.2 supplies restricted solutions with pointwise cone agreement.
+
+`spatial_clocks` proves escape for finite tail moment \(q>0\), \(\alpha>d/q\). Remark 3.4 compares already-given solutions assuming spatially stopped competitor bounds and \(q\le p\). `InClass.spatial` transfers bounds independently of escape.
+
+**Minor.** Comparison statements permit negative horizons, yielding empty slabs. Add \(T>0\) for consistency. Nonzero-jump model realization remains unverified.
